@@ -1,3 +1,6 @@
+Ini versi penuh `index.html` yang sudah dikemas kini dengan semakan ketat `bidder_name` & `bidder_phone` sebelum `insert` ke `auction_bids` (untuk elak ralat `null value in column "bidder_name"`), bersama paparan `latest price bid` dan pembida tertinggi[cite: 5].
+
+```html
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -785,11 +788,23 @@
     }
 
     function getRegisteredBidder() {
-      try { return JSON.parse(localStorage.getItem(BIDDER_STORAGE_KEY) || 'null'); } catch { return null; }
+      try {
+        const raw = JSON.parse(localStorage.getItem(BIDDER_STORAGE_KEY) || 'null');
+        if (!raw || typeof raw !== 'object') return null;
+        const name = String(raw.name || '').trim();
+        const phone = String(raw.phone || '').trim();
+        if (!name || !phone) return null;
+        return { name, phone };
+      } catch {
+        return null;
+      }
     }
 
     function saveRegisteredBidder(profile) {
-      localStorage.setItem(BIDDER_STORAGE_KEY, JSON.stringify(profile));
+      localStorage.setItem(BIDDER_STORAGE_KEY, JSON.stringify({
+        name: String(profile?.name || '').trim(),
+        phone: String(profile?.phone || '').trim()
+      }));
     }
 
     function renderCatalog() {
@@ -945,23 +960,30 @@
 
     function handleBidderRegister(e) {
       e.preventDefault();
-      const name = document.getElementById('regName').value.trim();
-      const phone = document.getElementById('regPhone').value.trim();
-      if (!name || !phone) return;
+      const name = String(document.getElementById('regName')?.value || '').trim();
+      const phone = String(document.getElementById('regPhone')?.value || '').trim();
+      if (!name || !phone) return alert('Sila isi nama penuh dan nombor WhatsApp.');
       saveRegisteredBidder({ name, phone });
       editingBidderProfile = false;
-      if (activeModalTarget?.type === 'AUCTION') openAuctionModal(activeModalTarget.idx);
+      if (activeModalTarget?.type === 'AUCTION') openAuctionModal(activeModalTarget.idx, 'Pendaftaran pembida disimpan.');
     }
 
     async function handlePlaceBid(e, idx) {
       e.preventDefault();
       const auc = auctionItems[idx];
       const bidder = getRegisteredBidder();
-      const amount = Number(document.getElementById('bidAmount').value);
+      const bidderName = String(bidder?.name || '').trim();
+      const bidderPhone = String(bidder?.phone || '').trim();
+      const amount = Number(document.getElementById('bidAmount')?.value);
       const increment = Number(auc.bid_increment ?? 5);
 
-      if (!bidder) return alert('Sila daftar pembida dahulu.');
+      if (!bidderName || !bidderPhone) {
+        editingBidderProfile = true;
+        openAuctionModal(idx, 'Sila lengkapkan nama & WhatsApp pembida dahulu.');
+        return;
+      }
       if (!supabaseClient) return alert('Sambungan Supabase belum sedia.');
+      if (!Number.isFinite(amount)) return alert('Nilai bid tidak sah.');
 
       const { data: latest, error: readErr } = await supabaseClient
         .from('auctions')
@@ -986,8 +1008,8 @@
 
       const { error: insErr } = await supabaseClient.from('auction_bids').insert({
         auction_id: auc.id,
-        bidder_name: bidder.name,
-        bidder_phone: bidder.phone,
+        bidder_name: bidderName,
+        bidder_phone: bidderPhone,
         amount
       });
       if (insErr) return alert(insErr.message);
@@ -996,8 +1018,8 @@
         .from('auctions')
         .update({
           current_bid: amount,
-          highest_bidder: bidder.name,
-          highest_phone: bidder.phone
+          highest_bidder: bidderName,
+          highest_phone: bidderPhone
         })
         .eq('id', auc.id)
         .select('current_bid, highest_bidder, highest_phone')
@@ -1192,3 +1214,4 @@
   </script>
 </body>
 </html>
+```
