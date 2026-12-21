@@ -421,6 +421,84 @@
     .tag-unpaid { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: #fee2e2; color: #991b1b; }
     .tag-shipped { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: #dbeafe; color: #1e40af; }
     .tag-unshipped { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: #fef3c7; color: #92400e; }
+
+    /* Komuniti / Feed */
+    .community-post {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+      border-left: 4px solid #f59e0b;
+    }
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .post-author-wrap { display: flex; align-items: center; gap: 9px; }
+    .post-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: #111827;
+      color: #f59e0b;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .post-author { font-weight: 800; font-size: 0.92rem; color: #111827; line-height: 1.2; }
+    .post-time { font-size: 0.74rem; color: #6b7280; }
+    .post-content {
+      margin: 6px 0 10px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #1f2937;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .post-img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      background: #f3f4f6;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .comments-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+    .comment-item {
+      padding: 6px 0;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 0.84rem;
+      color: #1f2937;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .comment-item:last-of-type { border-bottom: none; }
+    .comment-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .comment-form input { padding: 7px 10px; font-size: 0.84rem; }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -485,7 +563,7 @@
           <button type="button" id="adminBtn" class="btn-admin" onclick="toggleAdmin()">Mod Admin</button>
         </div>
       </div>
-      <p class="hero-sub" id="roleDesc">PNK VaultTCG — Pre-Order, Ready Stock, Single Card/Slab &amp; Lelong. Klik kad untuk lihat detail penuh, slide hingga 4 gambar, dan tempah terus ke WhatsApp.</p>
+      <p class="hero-sub" id="roleDesc">PNK VaultTCG — Pre-Order, Ready Stock, Single Card/Slab, Lelong &amp; Ruangan Komuniti untuk sembang dan kongsi kad.</p>
     </div>
 
     <div id="adminFormWrap" class="card" style="display:none;">
@@ -651,6 +729,7 @@
     <div class="mode-switch">
       <button type="button" id="tabCatalog" class="mode-tab active" onclick="setMainSection('CATALOG')">Katalog &amp; Tempahan</button>
       <button type="button" id="tabAuction" class="mode-tab" onclick="setMainSection('AUCTION')">Lelong / Auction</button>
+      <button type="button" id="tabCommunity" class="mode-tab" onclick="setMainSection('COMMUNITY')">Komuniti / Feed</button>
     </div>
 
     <div id="catalogSection">
@@ -676,6 +755,36 @@
         <div class="card"><p class="sub" style="margin:0;">Sedang memuatkan item lelongan...</p></div>
       </div>
     </div>
+
+    <div id="communitySection" style="display:none;">
+      <div class="card">
+        <div class="section-title">
+          <span>Kongsi Kad &amp; Sembang Komuniti</span>
+          <button type="button" class="btn-slot" onclick="loadCommunity()">Refresh Feed</button>
+        </div>
+        <form id="communityPostForm" class="form-grid">
+          <div>
+            <label for="postAuthorName">Nama / Panggilan Anda</label>
+            <input id="postAuthorName" type="text" placeholder="Contoh: Adhwa / @PA-optcg" required />
+          </div>
+          <div>
+            <label for="postImageFile">Muat Naik Gambar Kad (Pilihan)</label>
+            <input id="postImageFile" type="file" accept="image/*" />
+          </div>
+          <div class="full">
+            <label for="postContent">Cerita / Status / Update Kad</label>
+            <textarea id="postContent" placeholder="Contoh: Baru pull SEC ni malam tadi! Ada yang cari atau nak trade?"></textarea>
+          </div>
+          <div class="full">
+            <button type="submit" id="submitPostBtn" class="btn-primary">Hantar Pos ke Komuniti</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="communityFeedContainer">
+        <div class="card"><p class="sub" style="margin:0;">Sedang memuatkan ruangan komuniti...</p></div>
+      </div>
+    </div>
   </div>
 
   <div id="detailModal" class="modal-backdrop" onclick="handleBackdropClick(event)">
@@ -692,6 +801,7 @@
     const WHATSAPP_NUMBER = '60129456492';
     const MAX_IMAGES = 4;
     const BIDDER_STORAGE_KEY = 'pnk_vaulttcg_registered_bidder';
+    const COMMUNITY_NAME_KEY = 'pnk_vaulttcg_community_name';
     const ADMIN_SESSION_KEY = 'pa_optcg_admin_unlocked';
     const CACHE_ITEMS_KEY = 'pnk_vaulttcg_preorder_items_cache';
     const CACHE_AUCTIONS_KEY = 'pnk_vaulttcg_auctions_cache';
@@ -713,6 +823,8 @@
     let auctionItems = [];
     let auctionBidders = [];
     let buyerOrders = [];
+    let communityPosts = [];
+    let communityComments = [];
     let stockOverrides = {};
     let activeModalTarget = null;
     let editingBidderProfile = false;
@@ -725,6 +837,7 @@
     const auctionContainer = document.getElementById('auctionContainer');
     const catalogSection = document.getElementById('catalogSection');
     const auctionSection = document.getElementById('auctionSection');
+    const communitySection = document.getElementById('communitySection');
     const roleBadge = document.getElementById('roleBadge');
     const adminBtn = document.getElementById('adminBtn');
     const detailModal = document.getElementById('detailModal');
@@ -866,6 +979,7 @@
       ['adminFormWrap', 'adminAuctionWrap', 'adminBiddersWrap', 'adminOrdersWrap'].forEach(id => {
         document.getElementById(id).style.display = display;
       });
+      if (activeMainSection === 'COMMUNITY') renderCommunity();
     }
 
     function toggleAdmin() {
@@ -892,8 +1006,11 @@
       activeMainSection = section;
       document.getElementById('tabCatalog').classList.toggle('active', section === 'CATALOG');
       document.getElementById('tabAuction').classList.toggle('active', section === 'AUCTION');
+      document.getElementById('tabCommunity').classList.toggle('active', section === 'COMMUNITY');
       catalogSection.style.display = section === 'CATALOG' ? 'block' : 'none';
       auctionSection.style.display = section === 'AUCTION' ? 'block' : 'none';
+      communitySection.style.display = section === 'COMMUNITY' ? 'block' : 'none';
+      if (section === 'COMMUNITY') loadCommunity();
     }
 
     function setCategoryFilter(cat) {
@@ -1353,6 +1470,155 @@
         if (data?.publicUrl) urls.push(data.publicUrl);
       }
       return urls;
+    }
+
+    /* ======= FUNGSI KOMUNITI / FEED ======= */
+    async function loadCommunity() {
+      const savedName = localStorage.getItem(COMMUNITY_NAME_KEY) || '';
+      const nameInput = document.getElementById('postAuthorName');
+      if (nameInput && !nameInput.value && savedName) nameInput.value = savedName;
+
+      if (!supabaseClient) return;
+      const [postRes, comRes] = await Promise.all([
+        supabaseClient.from('community_posts').select('*').order('created_at', { ascending: false }),
+        supabaseClient.from('community_comments').select('*').order('created_at', { ascending: true })
+      ]);
+
+      if (postRes.error) {
+        document.getElementById('communityFeedContainer').innerHTML =
+          `<div class="card"><p class="sub" style="margin:0;color:#991b1b;">Ralat jadual komuniti: ${escapeHtml(postRes.error.message)}. Pastikan SQL jadual community_posts & community_comments sudah dijalankan.</p></div>`;
+        return;
+      }
+      communityPosts = postRes.data || [];
+      communityComments = comRes.data || [];
+      renderCommunity();
+    }
+
+    function renderCommunity() {
+      const wrap = document.getElementById('communityFeedContainer');
+      if (!communityPosts.length) {
+        wrap.innerHTML = '<div class="card"><p class="sub" style="margin:0;">Belum ada pos dalam komuniti. Jadilah yang pertama kongsi kad anda!</p></div>';
+        return;
+      }
+      wrap.innerHTML = communityPosts.map(post => {
+        const postComments = communityComments.filter(c => c.post_id === post.id);
+        const initial = (String(post.author_name || '?').trim()[0] || '?').toUpperCase();
+        return `
+          <div class="community-post">
+            <div class="post-header">
+              <div class="post-author-wrap">
+                <div class="post-avatar">${escapeHtml(initial)}</div>
+                <div>
+                  <div class="post-author">${escapeHtml(post.author_name)}</div>
+                  <div class="post-time">${escapeHtml(formatLocalDateTime(post.created_at))}</div>
+                </div>
+              </div>
+              ${isAdmin ? `<button type="button" class="btn-del" onclick="deleteCommunityPost('${escapeHtml(post.id)}')">Padam</button>` : ''}
+            </div>
+            ${post.content ? `<div class="post-content">${escapeHtml(post.content)}</div>` : ''}
+            ${post.image_url ? `<img class="post-img" src="${escapeHtml(post.image_url)}" alt="Gambar komuniti" loading="lazy" />` : ''}
+            <div class="comments-box">
+              <div style="font-size:0.78rem;font-weight:800;color:#374151;margin-bottom:4px;">Komen (${postComments.length})</div>
+              ${postComments.length
+                ? postComments.map(c => `
+                  <div class="comment-item">
+                    <div><strong>${escapeHtml(c.author_name)}:</strong> ${escapeHtml(c.content)}</div>
+                    ${isAdmin ? `<button type="button" class="btn-link-sm" style="color:#991b1b;" onclick="deleteCommunityComment('${escapeHtml(c.id)}')">Padam</button>` : ''}
+                  </div>`).join('')
+                : '<div class="hint" style="margin:4px 0;">Belum ada komen.</div>'
+              }
+              <form class="comment-form" onsubmit="submitCommunityComment(event, '${escapeHtml(post.id)}')">
+                <input type="text" placeholder="Tulis komen..." required />
+                <button type="submit" class="btn-admin">Komen</button>
+              </form>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('communityPostForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!supabaseClient) return;
+      const btn = document.getElementById('submitPostBtn');
+      const authorName = document.getElementById('postAuthorName').value.trim();
+      const content = document.getElementById('postContent').value.trim();
+      const files = document.getElementById('postImageFile').files;
+
+      if (!authorName) return alert('Sila masukkan nama anda.');
+      if (!content && !files.length) return alert('Sila tulis sesuatu atau pilih gambar kad.');
+
+      btn.disabled = true;
+      btn.textContent = 'Menghantar...';
+      try {
+        localStorage.setItem(COMMUNITY_NAME_KEY, authorName);
+        let imageUrl = '';
+        if (files.length) {
+          const uploaded = await uploadImagesToStorage(files, 'community');
+          imageUrl = uploaded[0] || '';
+        }
+        const payload = {
+          id: `post-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          author_name: authorName,
+          content,
+          image_url: imageUrl
+        };
+        const { data, error } = await supabaseClient.from('community_posts').insert(payload).select().single();
+        if (error) return alert(error.message);
+        communityPosts.unshift(data);
+        document.getElementById('postContent').value = '';
+        document.getElementById('postImageFile').value = '';
+        renderCommunity();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Hantar Pos ke Komuniti';
+      }
+    });
+
+    async function submitCommunityComment(e, postId) {
+      e.preventDefault();
+      if (!supabaseClient) return;
+      const input = e.target.querySelector('input');
+      const content = String(input?.value || '').trim();
+      if (!content) return;
+
+      let authorName = localStorage.getItem(COMMUNITY_NAME_KEY) || document.getElementById('postAuthorName').value.trim();
+      if (!authorName) {
+        authorName = prompt('Masukkan nama anda untuk komen:')?.trim() || '';
+        if (!authorName) return;
+        localStorage.setItem(COMMUNITY_NAME_KEY, authorName);
+        document.getElementById('postAuthorName').value = authorName;
+      }
+
+      const payload = {
+        id: `cmt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        post_id: postId,
+        author_name: authorName,
+        content
+      };
+      const { data, error } = await supabaseClient.from('community_comments').insert(payload).select().single();
+      if (error) return alert(error.message);
+      communityComments.push(data);
+      input.value = '';
+      renderCommunity();
+    }
+
+    async function deleteCommunityPost(postId) {
+      if (!isAdmin || !supabaseClient) return;
+      if (!confirm('Padam pos komuniti ini?')) return;
+      const { error } = await supabaseClient.from('community_posts').delete().eq('id', postId);
+      if (error) return alert(error.message);
+      communityPosts = communityPosts.filter(p => p.id !== postId);
+      communityComments = communityComments.filter(c => c.post_id !== postId);
+      renderCommunity();
+    }
+
+    async function deleteCommunityComment(commentId) {
+      if (!isAdmin || !supabaseClient) return;
+      const { error } = await supabaseClient.from('community_comments').delete().eq('id', commentId);
+      if (error) return alert(error.message);
+      communityComments = communityComments.filter(c => c.id !== commentId);
+      renderCommunity();
     }
 
     document.getElementById('preorderForm').addEventListener('submit', async e => {
