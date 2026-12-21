@@ -95,6 +95,7 @@
       color: #111827;
     }
     .status-pill.admin { background: #dcfce7; color: #166534; }
+    .status-pill.danger { background: #fee2e2; color: #991b1b; }
     .mode-switch { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .mode-tab {
       background: #111827;
@@ -544,6 +545,21 @@
     }
     .comment-form input { padding: 7px 10px; font-size: 0.84rem; }
 
+    /* Scammer Alert */
+    .search-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .search-row input { flex: 1 1 240px; }
+    .btn-search { background: #dc2626; color: #ffffff; padding: 9px 16px; font-weight: 800; }
+    .scam-match-banner {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -609,7 +625,7 @@
           <button type="button" id="adminBtn" class="btn-admin" onclick="toggleAdmin()">Mod Admin</button>
         </div>
       </div>
-      <p class="hero-sub" id="roleDesc">PNK VaultTCG — Pre-Order, Ready Stock, Single Card/Slab, Lelong &amp; Komuniti dengan profil Collector / Seller.</p>
+      <p class="hero-sub" id="roleDesc">PNK VaultTCG — Pre-Order, Ready Stock, Single Card/Slab, Lelong, Komuniti &amp; Scammer Alert.</p>
     </div>
 
     <div id="adminFormWrap" class="card" style="display:none;">
@@ -776,6 +792,7 @@
       <button type="button" id="tabCatalog" class="mode-tab active" onclick="setMainSection('CATALOG')">Katalog &amp; Tempahan</button>
       <button type="button" id="tabAuction" class="mode-tab" onclick="setMainSection('AUCTION')">Lelong / Auction</button>
       <button type="button" id="tabCommunity" class="mode-tab" onclick="setMainSection('COMMUNITY')">Komuniti / Feed</button>
+      <button type="button" id="tabScammer" class="mode-tab" onclick="setMainSection('SCAMMER')">Scammer Alert</button>
     </div>
 
     <div id="catalogSection">
@@ -805,7 +822,7 @@
     <div id="communitySection" style="display:none;">
       <div class="card">
         <div class="section-title">
-          <span>Profil Ahli Komuniti</span>
+          <span>Profil Ahli Komuniti (TikTok / FB Style)</span>
           <button type="button" class="btn-slot" onclick="toggleProfileEditor()">Edit Profil</button>
         </div>
         <div id="profileSummaryBar" class="profile-card-bar"></div>
@@ -867,6 +884,70 @@
         <div class="card"><p class="sub" style="margin:0;">Sedang memuatkan ruangan komuniti...</p></div>
       </div>
     </div>
+
+    <div id="scammerSection" style="display:none;">
+      <div class="card">
+        <div class="section-title">
+          <span>Semak Rekod Scammer (Nama / No. Akaun / No. Telefon)</span>
+          <span id="scamSummaryBadge" class="status-pill danger">0 Rekod · Rugi RM 0.00</span>
+        </div>
+        <div class="search-row">
+          <input id="scamSearchInput" type="text" placeholder="Cari nama scammer, no. akaun bank, no. telefon, TikTok atau FB..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchScammerAlerts();}" />
+          <button type="button" class="btn-search" onclick="searchScammerAlerts()">Cari</button>
+          <button type="button" class="btn-slot" onclick="resetScammerSearch()">Reset</button>
+        </div>
+        <div id="scamMatchBanner" class="scam-match-banner" style="display:none;"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>Lapor / Kemas Kini Scammer Alert</span></div>
+        <form id="scammerAlertForm" class="form-grid-3">
+          <div>
+            <label for="scamName">Nama Scammer</label>
+            <input id="scamName" type="text" placeholder="Nama penuh / nama samaran" required />
+          </div>
+          <div>
+            <label for="scamTiktok">TikTok</label>
+            <input id="scamTiktok" type="text" placeholder="@handle_tiktok" />
+          </div>
+          <div>
+            <label for="scamFb">Facebook</label>
+            <input id="scamFb" type="text" placeholder="Link / nama profil FB" />
+          </div>
+          <div>
+            <label for="scamPhone">Nama / No. Telefon</label>
+            <input id="scamPhone" type="text" placeholder="Contoh: Ali - 0123456789" />
+          </div>
+          <div>
+            <label for="scamBank">No. Akaun Bank</label>
+            <input id="scamBank" type="text" placeholder="Contoh: Maybank 1640xxxx" />
+          </div>
+          <div>
+            <label for="scamLoss">Kerugian / Kos Hilang (RM)</label>
+            <input id="scamLoss" type="number" min="0" step="0.01" placeholder="Contoh: 250.00" required />
+          </div>
+          <div class="full">
+            <label for="scamAddress">Alamat</label>
+            <input id="scamAddress" type="text" placeholder="Alamat / kawasan / negeri (jika ada)" />
+          </div>
+          <div>
+            <label for="scamProofFile">Gambar Bukti Scam (Resit / Chat / Profil)</label>
+            <input id="scamProofFile" type="file" accept="image/*" />
+          </div>
+          <div style="grid-column: span 2;">
+            <label for="scamNotes">Ringkasan Kejadian</label>
+            <input id="scamNotes" type="text" placeholder="Contoh: Deposit kad tak pos, blok WhatsApp" />
+          </div>
+          <div class="full">
+            <button type="submit" id="submitScamBtn" class="btn-primary">Hantar Laporan Scammer</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="scammerListContainer">
+        <div class="card"><p class="sub" style="margin:0;">Memuatkan rekod scammer alert...</p></div>
+      </div>
+    </div>
   </div>
 
   <div id="detailModal" class="modal-backdrop" onclick="handleBackdropClick(event)">
@@ -908,6 +989,8 @@
     let communityProfiles = [];
     let communityPosts = [];
     let communityComments = [];
+    let scammerAlerts = [];
+    let scamSearchQuery = '';
     let stockOverrides = {};
     let activeModalTarget = null;
     let editingBidderProfile = false;
@@ -922,6 +1005,7 @@
     const catalogSection = document.getElementById('catalogSection');
     const auctionSection = document.getElementById('auctionSection');
     const communitySection = document.getElementById('communitySection');
+    const scammerSection = document.getElementById('scammerSection');
     const roleBadge = document.getElementById('roleBadge');
     const adminBtn = document.getElementById('adminBtn');
     const detailModal = document.getElementById('detailModal');
@@ -962,6 +1046,10 @@
       const d = new Date(isoStr);
       if (Number.isNaN(d.getTime())) return 'Tiada had masa';
       return d.toLocaleString('ms-MY', { dateStyle: 'medium', timeStyle: 'short' });
+    }
+
+    function normalizeDigits(val = '') {
+      return String(val).replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
     }
 
     function getMyProfile() {
@@ -1085,6 +1173,7 @@
         document.getElementById(id).style.display = display;
       });
       if (activeMainSection === 'COMMUNITY') renderCommunity();
+      if (activeMainSection === 'SCAMMER') renderScammerAlerts();
     }
 
     function toggleAdmin() {
@@ -1112,10 +1201,13 @@
       document.getElementById('tabCatalog').classList.toggle('active', section === 'CATALOG');
       document.getElementById('tabAuction').classList.toggle('active', section === 'AUCTION');
       document.getElementById('tabCommunity').classList.toggle('active', section === 'COMMUNITY');
+      document.getElementById('tabScammer').classList.toggle('active', section === 'SCAMMER');
       catalogSection.style.display = section === 'CATALOG' ? 'block' : 'none';
       auctionSection.style.display = section === 'AUCTION' ? 'block' : 'none';
       communitySection.style.display = section === 'COMMUNITY' ? 'block' : 'none';
+      scammerSection.style.display = section === 'SCAMMER' ? 'block' : 'none';
       if (section === 'COMMUNITY') loadCommunity();
+      if (section === 'SCAMMER') loadScammerAlerts();
     }
 
     function setCategoryFilter(cat) {
@@ -1809,6 +1901,139 @@
       if (error) return alert(error.message);
       communityComments = communityComments.filter(c => c.id !== commentId);
       renderCommunity();
+    }
+
+    /* ======= SCAMMER ALERT & SEARCH ======= */
+    async function loadScammerAlerts() {
+      if (!supabaseClient) return;
+      const { data, error } = await supabaseClient
+        .from('scammer_alerts')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (error) {
+        document.getElementById('scammerListContainer').innerHTML =
+          `<div class="card"><p class="sub" style="margin:0;color:#991b1b;">Ralat jadual scammer_alerts: ${escapeHtml(error.message)}</p></div>`;
+        return;
+      }
+      scammerAlerts = data || [];
+      renderScammerAlerts();
+    }
+
+    function searchScammerAlerts() {
+      scamSearchQuery = (document.getElementById('scamSearchInput')?.value || '').trim();
+      renderScammerAlerts();
+    }
+
+    function resetScammerSearch() {
+      scamSearchQuery = '';
+      const input = document.getElementById('scamSearchInput');
+      if (input) input.value = '';
+      renderScammerAlerts();
+    }
+
+    function renderScammerAlerts() {
+      const wrap = document.getElementById('scammerListContainer');
+      const banner = document.getElementById('scamMatchBanner');
+      const qRaw = scamSearchQuery.toLowerCase();
+      const qNorm = normalizeDigits(scamSearchQuery);
+
+      const filtered = !qRaw
+        ? scammerAlerts
+        : scammerAlerts.filter(row => {
+            const hayText = [
+              row.scammer_name, row.tiktok_handle, row.fb_profile,
+              row.phone_number, row.bank_account, row.address, row.notes
+            ].join(' ').toLowerCase();
+            const hayNorm = normalizeDigits([row.phone_number, row.bank_account, row.scammer_name].join(' '));
+            return hayText.includes(qRaw) || (qNorm && hayNorm.includes(qNorm));
+          });
+
+      const totalLoss = filtered.reduce((sum, r) => sum + Number(r.loss_amount || 0), 0);
+      document.getElementById('scamSummaryBadge').textContent = `${filtered.length} Rekod · Rugi RM ${totalLoss.toFixed(2)}`;
+
+      if (qRaw && filtered.length) {
+        banner.style.display = 'block';
+        banner.textContent = `AMARAN: ${filtered.length} rekod scam sepadan dengan "${scamSearchQuery}". Berhati-hati sebelum berurusan.`;
+      } else {
+        banner.style.display = 'none';
+      }
+
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="card"><p class="sub" style="margin:0;">${
+          qRaw ? `Tiada rekod scam sepadan dengan "${escapeHtml(scamSearchQuery)}".` : 'Belum ada laporan scammer direkodkan.'
+        }</p></div>`;
+        return;
+      }
+
+      wrap.innerHTML = filtered.map(row => `
+        <div class="community-post" style="border-left-color:#dc2626;">
+          <div class="post-header">
+            <div>
+              <div class="post-author">${escapeHtml(row.scammer_name || 'Tanpa Nama')} <span class="tag-unpaid">SCAMMER ALERT</span></div>
+              <div class="post-time">Dilaporkan oleh ${escapeHtml(row.reporter_name || 'Ahli')} · ${escapeHtml(formatLocalDateTime(row.created_at))}</div>
+            </div>
+            ${isAdmin ? `<button type="button" class="btn-del" onclick="deleteScammerAlert('${escapeHtml(row.id)}')">Padam</button>` : ''}
+          </div>
+          <div class="item-note" style="color:#111827;font-size:0.86rem;">
+            <strong>TikTok:</strong> ${escapeHtml(row.tiktok_handle || '-')} ·
+            <strong>FB:</strong> ${escapeHtml(row.fb_profile || '-')} ·
+            <strong>Telefon:</strong> ${escapeHtml(row.phone_number || '-')} ·
+            <strong>No. Akaun:</strong> ${escapeHtml(row.bank_account || '-')} ·
+            <strong>Kerugian:</strong> <span style="color:#991b1b;font-weight:800;">RM ${Number(row.loss_amount || 0).toFixed(2)}</span>
+          </div>
+          ${row.address ? `<div class="hint" style="margin-bottom:6px;"><strong>Alamat:</strong> ${escapeHtml(row.address)}</div>` : ''}
+          ${row.notes ? `<div class="post-content">${escapeHtml(row.notes)}</div>` : ''}
+          ${row.proof_url ? `<img class="post-img" src="${escapeHtml(row.proof_url)}" alt="Bukti scam" loading="lazy" />` : ''}
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('scammerAlertForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!supabaseClient) return;
+      const btn = document.getElementById('submitScamBtn');
+      const me = getMyProfile();
+      const files = document.getElementById('scamProofFile').files;
+      btn.disabled = true;
+      btn.textContent = 'Menghantar...';
+      try {
+        let proofUrl = '';
+        if (files.length) {
+          const uploaded = await uploadImagesToStorage(files, 'scam-proofs');
+          proofUrl = uploaded[0] || '';
+        }
+        const payload = {
+          id: `scam-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          scammer_name: document.getElementById('scamName').value.trim(),
+          tiktok_handle: document.getElementById('scamTiktok').value.trim(),
+          fb_profile: document.getElementById('scamFb').value.trim(),
+          phone_number: document.getElementById('scamPhone').value.trim(),
+          bank_account: document.getElementById('scamBank').value.trim(),
+          address: document.getElementById('scamAddress').value.trim(),
+          loss_amount: Number(document.getElementById('scamLoss').value || 0),
+          notes: document.getElementById('scamNotes').value.trim(),
+          proof_url: proofUrl,
+          reporter_name: me.handle,
+          reporter_id: me.id
+        };
+        const { data, error } = await supabaseClient.from('scammer_alerts').insert(payload).select().single();
+        if (error) return alert(error.message);
+        scammerAlerts.unshift(data);
+        e.target.reset();
+        renderScammerAlerts();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Hantar Laporan Scammer';
+      }
+    });
+
+    async function deleteScammerAlert(id) {
+      if (!isAdmin || !supabaseClient) return;
+      if (!confirm('Padam rekod scammer alert ini?')) return;
+      const { error } = await supabaseClient.from('scammer_alerts').delete().eq('id', id);
+      if (error) return alert(error.message);
+      scammerAlerts = scammerAlerts.filter(r => r.id !== id);
+      renderScammerAlerts();
     }
 
     document.getElementById('preorderForm').addEventListener('submit', async e => {
