@@ -612,12 +612,13 @@
     const SUPABASE_URL = 'https://bqcyaqqmfbgnyhhsjjwi.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_Vay2hyDEviMK6BkHoRmcHQ_D6ipokFc';
     const STORAGE_BUCKET = 'product-images';
+    const CATALOG_TABLE = 'preorder_items';
     const ADMIN_PIN = 'Adhwa95#1995';
     const WHATSAPP_NUMBER = '60129456492';
     const MAX_IMAGES = 4;
     const BIDDER_STORAGE_KEY = 'pnk_vaulttcg_registered_bidder';
     const ADMIN_SESSION_KEY = 'pa_optcg_admin_unlocked';
-    const CACHE_ITEMS_KEY = 'pnk_vaulttcg_items_cache';
+    const CACHE_ITEMS_KEY = 'pnk_vaulttcg_preorder_items_cache';
     const CACHE_AUCTIONS_KEY = 'pnk_vaulttcg_auctions_cache';
     const CATEGORY_CYCLE = [
       'Pre-Order',
@@ -661,9 +662,17 @@
     }
 
     function parseImages(raw) {
-      if (!raw) return [];
-      if (Array.isArray(raw)) return raw.filter(Boolean).slice(0, MAX_IMAGES);
-      return String(raw).split(',').map(s => s.trim()).filter(Boolean).slice(0, MAX_IMAGES);
+      if (!raw || raw === 'EMPTY') return [];
+      if (Array.isArray(raw)) return raw.filter(u => u && u !== 'EMPTY').slice(0, MAX_IMAGES);
+      return String(raw).split(',').map(s => s.trim()).filter(u => u && u !== 'EMPTY').slice(0, MAX_IMAGES);
+    }
+
+    function inferCategory(item) {
+      if (item.category) return item.category;
+      const note = String(item.note || '').toLowerCase();
+      if (note.includes('ready')) return 'Ready Stock';
+      if (note.includes('pre-order') || note.includes('preorder') || note.includes('slot')) return 'Pre-Order';
+      return 'Pre-Order';
     }
 
     function saveCache() {
@@ -785,7 +794,7 @@
 
     function renderCatalog() {
       const filtered = items.filter(item => {
-        const cat = item.category || 'Pre-Order';
+        const cat = inferCategory(item);
         if (activeCategory === 'ALL') return true;
         if (activeCategory === 'Single Card') {
           if (!cat.startsWith('Single Card')) return false;
@@ -800,18 +809,20 @@
       }
 
       listContainer.innerHTML = `<div class="grid-list">${filtered.map((item, idx) => {
-        const imgs = parseImages(item.images || item.image_url);
-        const total = Number(item.total_slot ?? 1);
-        const booked = Number(item.booked_slot ?? 0);
+        const imgs = parseImages(item.image_url || item.images);
+        const total = Number(item.total ?? item.total_slot ?? 1);
+        const buyersArr = Array.isArray(item.buyers) ? item.buyers : [];
+        const booked = buyersArr.reduce((sum, b) => sum + Number(b.qty || 1), 0);
         const available = Math.max(total - booked, 0);
         const soldOut = available <= 0;
         const price = Number(item.price || 0).toFixed(2);
+        const cat = inferCategory(item);
         const waText = encodeURIComponent(`Hi PNK VaultTCG, saya nak tempah: ${item.name} (RM${price})`);
         return `
           <div class="item-card ${soldOut ? 'sold-out' : ''}" onclick="openItemModal(${idx})">
             ${buildSliderHtml(imgs, item.name)}
             <div class="badge-row">
-              <span class="cat-badge ${item.category === 'Ready Stock' ? 'ready' : ''}">${escapeHtml(item.category || 'Pre-Order')}</span>
+              <span class="cat-badge ${cat === 'Ready Stock' ? 'ready' : ''}">${escapeHtml(cat)}</span>
               <span class="badge">${soldOut ? 'Habis' : `${available}/${total} Slot`}</span>
             </div>
             <div class="compact-meta">
@@ -857,14 +868,15 @@
       const item = items[idx];
       if (!item) return;
       activeModalTarget = { type: 'ITEM', idx };
-      const imgs = parseImages(item.images || item.image_url);
+      const imgs = parseImages(item.image_url || item.images);
+      const cat = inferCategory(item);
       detailModalBox.innerHTML = `
         <div class="modal-head">
           <h3 class="modal-title">${escapeHtml(item.name)}</h3>
           <button type="button" class="btn-close-modal" onclick="closeModal()">✕</button>
         </div>
         ${buildSliderHtml(imgs, item.name, false)}
-        <p class="sub">Kategori: <strong>${escapeHtml(item.category || '-')}</strong> · Harga: <strong>RM ${Number(item.price || 0).toFixed(2)}</strong></p>
+        <p class="sub">Kategori: <strong>${escapeHtml(cat)}</strong> · Harga: <strong>RM ${Number(item.price || 0).toFixed(2)}</strong></p>
         ${item.note ? `<p class="item-note">${escapeHtml(item.note)}</p>` : ''}
         ${isAdmin ? `<div class="actions">
           <button type="button" class="btn-slot" onclick="cycleItemCategory(${idx})">Tukar Kategori</button>
@@ -1001,10 +1013,8 @@
 
     async function cycleItemCategory(idx) {
       const item = items[idx];
-      const nextCat = CATEGORY_CYCLE[(CATEGORY_CYCLE.indexOf(item.category) + 1) % CATEGORY_CYCLE.length];
-      if (supabaseClient && item.id) {
-        await supabaseClient.from('items').update({ category: nextCat }).eq('id', item.id);
-      }
+      const current = inferCategory(item);
+      const nextCat = CATEGORY_CYCLE[(CATEGORY_CYCLE.indexOf(current) + 1) % CATEGORY_CYCLE.length];
       item.category = nextCat;
       saveCache();
       renderCatalog();
@@ -1015,7 +1025,8 @@
       const item = items[idx];
       if (!confirm(`Padam "${item.name}"?`)) return;
       if (supabaseClient && item.id) {
-        await supabaseClient.from('items').delete().eq('id', item.id);
+        const { error } = await supabaseClient.from(CATALOG_TABLE).delete().eq('id', item.id);
+        if (error) return alert(error.message);
       }
       items.splice(idx, 1);
       saveCache();
@@ -1042,18 +1053,19 @@
       if (!supabaseClient) return;
       const files = document.getElementById('itemImageFile').files;
       const uploaded = files.length ? await uploadImagesToStorage(files, 'items') : [];
-      const images = uploaded.length ? uploaded : parseImages(document.getElementById('itemImage').value);
+      const imgs = uploaded.length ? uploaded : parseImages(document.getElementById('itemImage').value);
       const payload = {
-        category: document.getElementById('itemCategory').value,
+        id: `item-${Date.now()}`,
         name: document.getElementById('itemName').value.trim(),
-        total_slot: Number(document.getElementById('totalSlot').value || 1),
-        booked_slot: 0,
+        total: Number(document.getElementById('totalSlot').value || 1),
         price: Number(document.getElementById('itemPrice').value || 0),
         note: document.getElementById('slotNote').value.trim(),
-        images
+        buyers: [],
+        image_url: imgs.length ? imgs.join(', ') : 'EMPTY'
       };
-      const { data, error } = await supabaseClient.from('items').insert(payload).select().single();
+      const { data, error } = await supabaseClient.from(CATALOG_TABLE).insert(payload).select().single();
       if (error) return alert(error.message);
+      data.category = document.getElementById('itemCategory').value;
       items.unshift(data);
       saveCache();
       syncOrderItemSelect();
@@ -1115,7 +1127,7 @@
 
       if (!supabaseClient) return;
       const [itemRes, aucRes] = await Promise.all([
-        supabaseClient.from('items').select('*').order('created_at', { ascending: false }),
+        supabaseClient.from(CATALOG_TABLE).select('*').order('created_at', { ascending: false }),
         supabaseClient.from('auctions').select('*').order('created_at', { ascending: false })
       ]);
       if (!itemRes.error && itemRes.data) items = itemRes.data;
