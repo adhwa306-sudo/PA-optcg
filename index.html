@@ -19,10 +19,7 @@
       color: #f9fafb;
       padding: 16px;
     }
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1080px; margin: 0 auto; }
     .hero-card {
       background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
       color: #f9fafb;
@@ -49,11 +46,7 @@
       flex-wrap: wrap;
       margin-bottom: 8px;
     }
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand-group { display: flex; align-items: center; gap: 12px; }
     .brand-logo-svg {
       width: 54px;
       height: 54px;
@@ -70,9 +63,7 @@
       line-height: 1.05;
       color: #ffffff;
     }
-    .brand-title span {
-      color: #f59e0b;
-    }
+    .brand-title span { color: #f59e0b; }
     .hero-sub {
       margin: 0;
       color: #cbd5e1;
@@ -80,24 +71,10 @@
       line-height: 1.5;
       max-width: 740px;
     }
-    .hero-card .status-pill {
-      background: rgba(255, 255, 255, 0.12);
-      color: #e2e8f0;
-    }
-    .hero-card .status-pill.admin {
-      background: #dcfce7;
-      color: #166534;
-    }
-    .hero-card .btn-admin {
-      background: #f59e0b;
-      color: #111827;
-      font-weight: 700;
-    }
-    .sub {
-      margin: 0 0 14px;
-      color: #6b7280;
-      font-size: 0.88rem;
-    }
+    .hero-card .status-pill { background: rgba(255, 255, 255, 0.12); color: #e2e8f0; }
+    .hero-card .status-pill.admin { background: #dcfce7; color: #166534; }
+    .hero-card .btn-admin { background: #f59e0b; color: #111827; font-weight: 700; }
+    .sub { margin: 0 0 14px; color: #6b7280; font-size: 0.88rem; }
     .section-title {
       margin: 0 0 12px;
       font-size: 1.05rem;
@@ -117,16 +94,8 @@
       background: #e5e7eb;
       color: #111827;
     }
-    .status-pill.admin {
-      background: #dcfce7;
-      color: #166534;
-    }
-    .mode-switch {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
+    .status-pill.admin { background: #dcfce7; color: #166534; }
+    .mode-switch { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .mode-tab {
       background: #111827;
       color: #e2e8f0;
@@ -137,17 +106,8 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .mode-tab.active {
-      background: #f59e0b;
-      color: #111827;
-      border-color: #f59e0b;
-    }
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
+    .mode-tab.active { background: #f59e0b; color: #111827; border-color: #f59e0b; }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .sub-filter-bar {
       display: flex;
       gap: 8px;
@@ -168,11 +128,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .filter-btn.active {
-      background: #ffffff;
-      color: #111827;
-      border-color: #ffffff;
-    }
+    .filter-btn.active { background: #ffffff; color: #111827; border-color: #ffffff; }
     .sub-filter-btn {
       background: #1e293b;
       color: #cbd5e1;
@@ -183,37 +139,12 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .sub-filter-btn.active {
-      background: #f59e0b;
-      color: #111827;
-      border-color: #f59e0b;
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .form-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    .full {
-      grid-column: 1 / -1;
-    }
-    label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: #374151;
-    }
-    .hint {
-      display: block;
-      font-size: 0.74rem;
-      color: #6b7280;
-      margin-top: 4px;
-    }
+    .sub-filter-btn.active { background: #f59e0b; color: #111827; border-color: #f59e0b; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; color: #374151; }
+    .hint { display: block; font-size: 0.74rem; color: #6b7280; margin-top: 4px; }
     input, select, textarea {
       width: 100%;
       padding: 9px 11px;
@@ -223,51 +154,14 @@
       background: #ffffff;
       color: #111827;
     }
-    textarea {
-      min-height: 68px;
-      resize: vertical;
-    }
-    input[type="file"] {
-      padding: 7px 9px;
-      font-size: 0.84rem;
-    }
-    button {
-      border: none;
-      border-radius: 8px;
-      padding: 8px 11px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-    .btn-primary {
-      background: #111827;
-      color: #ffffff;
-      width: 100%;
-      padding: 10px 14px;
-      font-size: 0.9rem;
-      margin-top: 4px;
-    }
-    .btn-admin {
-      background: #111827;
-      color: #ffffff;
-      padding: 7px 12px;
-      font-size: 0.82rem;
-    }
-    .btn-logout {
-      background: #fee2e2;
-      color: #991b1b;
-      padding: 7px 12px;
-      font-size: 0.82rem;
-    }
-    .grid-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
+    textarea { min-height: 68px; resize: vertical; }
+    input[type="file"] { padding: 7px 9px; font-size: 0.84rem; }
+    button { border: none; border-radius: 8px; padding: 8px 11px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: #111827; color: #ffffff; width: 100%; padding: 10px 14px; font-size: 0.9rem; margin-top: 4px; }
+    .btn-admin { background: #111827; color: #ffffff; padding: 7px 12px; font-size: 0.82rem; }
+    .btn-logout { background: #fee2e2; color: #991b1b; padding: 7px 12px; font-size: 0.82rem; }
+    .grid-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .item-card {
       background: #ffffff;
       color: #111827;
@@ -280,10 +174,7 @@
       cursor: pointer;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
-    .item-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
-    }
+    .item-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34); }
     .item-card.sold-out { border-top-color: #dc2626; }
     .item-card.auction-open { border-top-color: #f59e0b; }
     .item-card.auction-closed { border-top-color: #6b7280; }
@@ -316,12 +207,7 @@
       align-items: center;
       justify-content: center;
     }
-    .product-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .product-img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .img-placeholder {
       width: 100%;
       height: 100%;
@@ -365,22 +251,9 @@
       border-radius: 999px;
       z-index: 2;
     }
-    .slide-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.45);
-      cursor: pointer;
-    }
-    .slide-dot.active {
-      background: #f59e0b;
-      width: 14px;
-    }
-    .compact-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
+    .slide-dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.45); cursor: pointer; }
+    .slide-dot.active { background: #f59e0b; width: 14px; }
+    .compact-meta { display: flex; flex-direction: column; gap: 3px; }
     .item-title {
       font-weight: 700;
       font-size: 0.96rem;
@@ -391,42 +264,15 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .item-price {
-      font-weight: 800;
-      font-size: 0.94rem;
-      color: #111827;
-    }
-    .badge-row {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-    .cat-badge {
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      background: #ede9fe;
-      color: #5b21b6;
-    }
+    .item-price { font-weight: 800; font-size: 0.94rem; color: #111827; }
+    .badge-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 6px; }
+    .cat-badge { padding: 3px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; background: #ede9fe; color: #5b21b6; }
     .cat-badge.ready { background: #e0f2fe; color: #075985; }
-    .badge {
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      background: #dcfce7;
-      color: #166534;
-    }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; background: #dcfce7; color: #166534; }
     .badge.auction-live { background: #fef3c7; color: #92400e; }
     .badge.auction-end { background: #e5e7eb; color: #374151; }
     .sold-out .badge { background: #fee2e2; color: #991b1b; }
-    .item-note {
-      font-size: 0.8rem;
-      color: #6b7280;
-      margin-bottom: 8px;
-    }
+    .item-note { font-size: 0.8rem; color: #6b7280; margin-bottom: 8px; }
     .stats-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -441,20 +287,9 @@
     }
     .stat-num { font-size: 0.95rem; font-weight: 800; }
     .stat-label { font-size: 0.7rem; color: #6b7280; }
-    .bid-form {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 6px;
-      margin-top: 6px;
-    }
+    .bid-form { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-top: 6px; }
     .bid-form input { padding: 8px 10px; font-size: 0.86rem; font-weight: 700; }
-    .btn-bid {
-      background: #d97706;
-      color: #ffffff;
-      padding: 9px 14px;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
+    .btn-bid { background: #d97706; color: #ffffff; padding: 9px 14px; font-size: 0.84rem; font-weight: 700; }
     .btn-order {
       display: block;
       text-decoration: none;
@@ -468,11 +303,7 @@
       margin-top: 8px;
       width: 100%;
     }
-    .btn-order.disabled {
-      background: #e5e7eb;
-      color: #6b7280;
-      pointer-events: none;
-    }
+    .btn-order.disabled { background: #e5e7eb; color: #6b7280; pointer-events: none; }
     .reg-banner {
       background: #fef3c7;
       border: 1px solid #f59e0b;
@@ -496,82 +327,25 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .reg-form {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 7px;
-      margin-top: 6px;
-    }
-    .reg-form input { padding: 7px 9px; font-size: 0.82rem; }
-    .btn-reg {
-      background: #111827;
-      color: #ffffff;
-      padding: 8px 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      width: 100%;
-    }
-    .btn-link-sm {
-      background: transparent;
-      color: #1e40af;
-      padding: 2px 6px;
-      font-size: 0.74rem;
-      text-decoration: underline;
-    }
-    .actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
+    .reg-form { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 6px; }
+    .reg-form input, .reg-form textarea { padding: 7px 9px; font-size: 0.82rem; }
+    .reg-form textarea { min-height: 52px; }
+    .btn-reg { background: #111827; color: #ffffff; padding: 8px 12px; font-size: 0.82rem; font-weight: 700; width: 100%; }
+    .btn-link-sm { background: transparent; color: #1e40af; padding: 2px 6px; font-size: 0.74rem; text-decoration: underline; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .btn-slot { background: #e5e7eb; color: #111827; }
     .btn-del { background: #fee2e2; color: #991b1b; }
-    .order-filter-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .mini-tab {
-      background: #f3f4f6;
-      color: #374151;
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-    .mini-tab.active {
-      background: #111827;
-      color: #ffffff;
-    }
-    .orders-table-wrap {
-      overflow-x: auto;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-    }
-    table.orders-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-      background: #ffffff;
-    }
-    table.orders-table th,
-    table.orders-table td {
-      padding: 9px 10px;
-      border-bottom: 1px solid #e5e7eb;
-      text-align: left;
-      vertical-align: top;
-    }
-    table.orders-table th {
-      background: #f9fafb;
-      font-weight: 700;
-      color: #374151;
-      white-space: nowrap;
-    }
-    .tag-paid { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
-    .tag-unpaid { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
-    .tag-shipped { background: #dbeafe; color: #1e40af; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
-    .tag-unshipped { background: #fef3c7; color: #92400e; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .order-filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .mini-tab { background: #f3f4f6; color: #374151; padding: 6px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .mini-tab.active { background: #111827; color: #ffffff; }
+    .orders-table-wrap { overflow-x: auto; border: 1px solid #e5e7eb; border-radius: 10px; }
+    table.orders-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; background: #ffffff; }
+    table.orders-table th, table.orders-table td { padding: 9px 10px; border-bottom: 1px solid #e5e7eb; text-align: left; vertical-align: top; }
+    table.orders-table th { background: #f9fafb; font-weight: 700; color: #374151; white-space: nowrap; }
+    .tag-paid { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: #dcfce7; color: #166534; }
+    .tag-unpaid { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: #fee2e2; color: #991b1b; }
+    .tag-shipped { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: #dbeafe; color: #1e40af; }
+    .tag-unshipped { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: #fef3c7; color: #92400e; }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -596,23 +370,9 @@
       overflow-y: auto;
       position: relative;
     }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
     .modal-title { margin: 0; font-size: 1.15rem; font-weight: 800; color: #111827; }
-    .btn-close-modal {
-      background: #f3f4f6;
-      color: #111827;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      border-radius: 8px;
-      flex-shrink: 0;
-    }
+    .btn-close-modal { background: #f3f4f6; color: #111827; padding: 6px 10px; font-size: 0.8rem; font-weight: 800; border-radius: 8px; flex-shrink: 0; }
     @media (max-width: 820px) {
       .grid-list { grid-template-columns: repeat(2, 1fr); }
       .form-grid-3 { grid-template-columns: 1fr; }
@@ -650,7 +410,7 @@
           <button type="button" id="adminBtn" class="btn-admin" onclick="toggleAdmin()">Mod Admin</button>
         </div>
       </div>
-      <p class="hero-sub">PNK VaultTCG — Pre-Order, Ready Stock, Single Card/Slab &amp; Lelong. Klik kad untuk lihat detail penuh, slide hingga 4 gambar, dan tempah terus ke WhatsApp.</p>
+      <p class="hero-sub" id="roleDesc">PNK VaultTCG — Pre-Order, Ready Stock, Single Card/Slab &amp; Lelong. Klik kad untuk lihat detail penuh, slide hingga 4 gambar, dan tempah terus ke WhatsApp.</p>
     </div>
 
     <div id="adminFormWrap" class="card" style="display:none;">
@@ -672,11 +432,11 @@
         </div>
         <div>
           <label for="totalSlot">Jumlah Slot / Stok</label>
-          <input id="totalSlot" type="number" min="1" value="1" required />
+          <input id="totalSlot" type="number" min="1" placeholder="Contoh: 1" required />
         </div>
         <div>
           <label for="itemPrice">Harga Seunit (RM)</label>
-          <input id="itemPrice" type="number" min="0" step="0.01" required />
+          <input id="itemPrice" type="number" min="0" step="0.01" placeholder="Contoh: 120.00" required />
         </div>
         <div>
           <label for="slotNote">Catatan Ringkas (Pilihan)</label>
@@ -687,7 +447,7 @@
           <input id="itemImage" type="text" placeholder="https://img1.jpg, https://img2.jpg" />
         </div>
         <div class="full">
-          <label for="itemImageFile">Atau Upload Gambar Dari Peranti (Maks. 4 Gambar)</label>
+          <label for="itemImageFile">Atau Upload Gambar Dari Peranti (Maks. 4 Gambar, Pilihan)</label>
           <input id="itemImageFile" type="file" accept="image/*" multiple />
           <span class="hint">Jika fail dipilih, ia dimuat naik ke Supabase Storage bucket product-images.</span>
         </div>
@@ -702,7 +462,7 @@
       <form id="auctionForm" class="form-grid-3">
         <div>
           <label for="aucTitle">Nama Kad / Slab Lelong</label>
-          <input id="aucTitle" type="text" required />
+          <input id="aucTitle" type="text" placeholder="Contoh: Shanks Manga PSA 10" required />
         </div>
         <div>
           <label for="aucCategory">Kategori Kad</label>
@@ -715,7 +475,7 @@
         </div>
         <div>
           <label for="aucStartPrice">Harga Mula Bid (RM)</label>
-          <input id="aucStartPrice" type="number" min="0" step="0.01" required />
+          <input id="aucStartPrice" type="number" min="0" step="0.01" placeholder="Contoh: 150.00" required />
         </div>
         <div>
           <label for="aucIncrement">Kenaikan Min. Bid (RM)</label>
@@ -727,14 +487,14 @@
         </div>
         <div>
           <label for="aucCondition">Kondisi / Gred / Catatan</label>
-          <input id="aucCondition" type="text" />
+          <input id="aucCondition" type="text" placeholder="Contoh: PSA 10 / Mint / COD Tanjung Malim" />
         </div>
         <div>
-          <label for="aucImage">Link Gambar (Maks. 4 Link)</label>
-          <input id="aucImage" type="text" />
+          <label for="aucImage">Link Gambar (Maks. 4 Link, Pilihan)</label>
+          <input id="aucImage" type="text" placeholder="https://img1.jpg, https://img2.jpg" />
         </div>
         <div class="full" style="grid-column: span 2;">
-          <label for="aucImageFile">Atau Upload Gambar Lelong</label>
+          <label for="aucImageFile">Atau Upload Gambar Lelong Dari Peranti (Maks. 4 Gambar, Pilihan)</label>
           <input id="aucImageFile" type="file" accept="image/*" multiple />
         </div>
         <div class="full">
@@ -758,12 +518,56 @@
         <span>Rekod Detail Pembeli (Khusus Admin)</span>
         <span id="ordersSummary" class="status-pill">0 Rekod</span>
       </div>
+
+      <form id="buyerOrderForm" class="form-grid-3" style="margin-bottom:16px;">
+        <div>
+          <label for="orderItemSelect">Item Dibeli</label>
+          <select id="orderItemSelect" required></select>
+        </div>
+        <div>
+          <label for="orderBuyerName">Nama Pembeli</label>
+          <input id="orderBuyerName" type="text" placeholder="Nama penuh pembeli" required />
+        </div>
+        <div>
+          <label for="orderBuyerPhone">No. Telefon</label>
+          <input id="orderBuyerPhone" type="text" placeholder="Contoh: 012-3456789" required />
+        </div>
+        <div>
+          <label for="orderBuyerQty">Kuantiti (pcs)</label>
+          <input id="orderBuyerQty" type="number" min="1" value="1" required />
+        </div>
+        <div>
+          <label for="orderPaymentStatus">Status Payment</label>
+          <select id="orderPaymentStatus">
+            <option value="Belum Bayar">Belum Bayar</option>
+            <option value="Deposit">Deposit</option>
+            <option value="Full Paid">Full Paid</option>
+          </select>
+        </div>
+        <div>
+          <label for="orderShippingStatus">Status Pos</label>
+          <select id="orderShippingStatus">
+            <option value="Belum Pos">Belum Pos</option>
+            <option value="Sudah Pos">Sudah Pos</option>
+            <option value="COD / Selesai">COD / Selesai</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="orderBuyerAddress">Alamat Lengkap / Lokasi COD</label>
+          <textarea id="orderBuyerAddress" placeholder="Alamat pos lengkap atau lokasi COD..." required></textarea>
+        </div>
+        <div class="full">
+          <button type="submit" id="submitOrderBtn" class="btn-primary">+ Simpan Rekod Detail Pembeli</button>
+        </div>
+      </form>
+
       <div class="order-filter-row">
         <button type="button" class="mini-tab active" data-ofilter="ALL" onclick="setOrderFilter('ALL')">Semua</button>
         <button type="button" class="mini-tab" data-ofilter="UNPAID" onclick="setOrderFilter('UNPAID')">Belum Bayar</button>
         <button type="button" class="mini-tab" data-ofilter="UNSHIPPED" onclick="setOrderFilter('UNSHIPPED')">Belum Pos</button>
         <button type="button" class="mini-tab" data-ofilter="SHIPPED" onclick="setOrderFilter('SHIPPED')">Sudah Pos</button>
       </div>
+
       <div id="ordersTableContainer" class="orders-table-wrap">
         <p class="sub" style="padding:12px; margin:0;">Memuatkan rekod pembeli...</p>
       </div>
@@ -813,6 +617,8 @@
     const MAX_IMAGES = 4;
     const BIDDER_STORAGE_KEY = 'pnk_vaulttcg_registered_bidder';
     const ADMIN_SESSION_KEY = 'pa_optcg_admin_unlocked';
+    const CACHE_ITEMS_KEY = 'pnk_vaulttcg_items_cache';
+    const CACHE_AUCTIONS_KEY = 'pnk_vaulttcg_auctions_cache';
     const CATEGORY_CYCLE = [
       'Pre-Order',
       'Ready Stock',
@@ -860,6 +666,31 @@
       return String(raw).split(',').map(s => s.trim()).filter(Boolean).slice(0, MAX_IMAGES);
     }
 
+    function saveCache() {
+      try {
+        localStorage.setItem(CACHE_ITEMS_KEY, JSON.stringify(items));
+        localStorage.setItem(CACHE_AUCTIONS_KEY, JSON.stringify(auctionItems));
+      } catch {}
+    }
+
+    function loadCache() {
+      try {
+        items = JSON.parse(localStorage.getItem(CACHE_ITEMS_KEY) || '[]');
+        auctionItems = JSON.parse(localStorage.getItem(CACHE_AUCTIONS_KEY) || '[]');
+      } catch {
+        items = [];
+        auctionItems = [];
+      }
+    }
+
+    function syncOrderItemSelect() {
+      const sel = document.getElementById('orderItemSelect');
+      if (!sel) return;
+      sel.innerHTML = items.length
+        ? items.map(it => `<option value="${escapeHtml(it.name)}">${escapeHtml(it.name)}</option>`).join('')
+        : '<option value="Item Katalog">Item Katalog</option>';
+    }
+
     function syncAdminUI() {
       roleBadge.textContent = isAdmin ? 'Mod Admin Aktif' : 'Mod Lihat Sahaja';
       roleBadge.classList.toggle('admin', isAdmin);
@@ -885,6 +716,7 @@
         isAdmin = true;
         sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
         syncAdminUI();
+        syncOrderItemSelect();
         loadAdminRecords();
       } else {
         alert('PIN Admin tidak sah.');
@@ -1097,9 +929,7 @@
       editingBidderProfile = false;
     }
 
-    function handleBackdropClick(e) {
-      if (e.target === detailModal) closeModal();
-    }
+    function handleBackdropClick(e) { if (e.target === detailModal) closeModal(); }
 
     function handleBidderRegister(e) {
       e.preventDefault();
@@ -1129,6 +959,7 @@
       if (readErr) return alert(readErr.message);
       if (latest.status === 'CLOSED') {
         auc.status = 'CLOSED';
+        saveCache();
         renderAuctions();
         return openAuctionModal(idx, 'Lelongan sudah tamat.');
       }
@@ -1136,6 +967,7 @@
       const basePrice = Number(latest.current_bid ?? latest.start_price ?? 0);
       if (amount < basePrice + increment) {
         Object.assign(auc, latest);
+        saveCache();
         renderAuctions();
         return openAuctionModal(idx, `Bid minimum RM ${(basePrice + increment).toFixed(2)}`);
       }
@@ -1161,6 +993,7 @@
       if (updErr) return alert(updErr.message);
 
       Object.assign(auc, updated);
+      saveCache();
       renderAuctions();
       openAuctionModal(idx, `Latest bid: RM ${Number(updated.current_bid).toFixed(2)} (${updated.highest_bidder})`);
       if (isAdmin) loadAdminRecords();
@@ -1173,6 +1006,7 @@
         await supabaseClient.from('items').update({ category: nextCat }).eq('id', item.id);
       }
       item.category = nextCat;
+      saveCache();
       renderCatalog();
       openItemModal(idx);
     }
@@ -1184,6 +1018,8 @@
         await supabaseClient.from('items').delete().eq('id', item.id);
       }
       items.splice(idx, 1);
+      saveCache();
+      syncOrderItemSelect();
       closeModal();
       renderCatalog();
     }
@@ -1219,6 +1055,8 @@
       const { data, error } = await supabaseClient.from('items').insert(payload).select().single();
       if (error) return alert(error.message);
       items.unshift(data);
+      saveCache();
+      syncOrderItemSelect();
       e.target.reset();
       renderCatalog();
     });
@@ -1244,11 +1082,37 @@
       const { data, error } = await supabaseClient.from('auctions').insert(payload).select().single();
       if (error) return alert(error.message);
       auctionItems.unshift(data);
+      saveCache();
       e.target.reset();
       renderAuctions();
     });
 
+    document.getElementById('buyerOrderForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!supabaseClient || !isAdmin) return;
+      const payload = {
+        item_name: document.getElementById('orderItemSelect').value,
+        buyer_name: document.getElementById('orderBuyerName').value.trim(),
+        buyer_phone: document.getElementById('orderBuyerPhone').value.trim(),
+        qty: Number(document.getElementById('orderBuyerQty').value || 1),
+        payment_status: document.getElementById('orderPaymentStatus').value,
+        shipping_status: document.getElementById('orderShippingStatus').value,
+        address: document.getElementById('orderBuyerAddress').value.trim()
+      };
+      const { data, error } = await supabaseClient.from('buyer_orders').insert(payload).select().single();
+      if (error) return alert(error.message);
+      buyerOrders.unshift(data);
+      e.target.reset();
+      document.getElementById('ordersSummary').textContent = `${buyerOrders.length} Rekod`;
+      renderOrdersTable();
+    });
+
     async function loadCatalogAndAuctions() {
+      loadCache();
+      renderCatalog();
+      renderAuctions();
+      syncOrderItemSelect();
+
       if (!supabaseClient) return;
       const [itemRes, aucRes] = await Promise.all([
         supabaseClient.from('items').select('*').order('created_at', { ascending: false }),
@@ -1256,6 +1120,8 @@
       ]);
       if (!itemRes.error && itemRes.data) items = itemRes.data;
       if (!aucRes.error && aucRes.data) auctionItems = aucRes.data;
+      saveCache();
+      syncOrderItemSelect();
       renderCatalog();
       renderAuctions();
     }
