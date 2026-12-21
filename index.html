@@ -284,15 +284,9 @@
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
     }
-    .item-card.sold-out {
-      border-top-color: #dc2626;
-    }
-    .item-card.auction-open {
-      border-top-color: #f59e0b;
-    }
-    .item-card.auction-closed {
-      border-top-color: #6b7280;
-    }
+    .item-card.sold-out { border-top-color: #dc2626; }
+    .item-card.auction-open { border-top-color: #f59e0b; }
+    .item-card.auction-closed { border-top-color: #6b7280; }
     .slider-wrap {
       position: relative;
       width: 100%;
@@ -312,9 +306,7 @@
       scroll-behavior: smooth;
       scrollbar-width: none;
     }
-    .slider-track::-webkit-scrollbar {
-      display: none;
-    }
+    .slider-track::-webkit-scrollbar { display: none; }
     .slider-slide {
       flex: 0 0 100%;
       width: 100%;
@@ -418,22 +410,7 @@
       background: #ede9fe;
       color: #5b21b6;
     }
-    .cat-badge.ready {
-      background: #e0f2fe;
-      color: #075985;
-    }
-    .cat-badge.onepiece {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-    .cat-badge.marvel {
-      background: #dbeafe;
-      color: #1e40af;
-    }
-    .cat-badge.pokemon {
-      background: #fef3c7;
-      color: #92400e;
-    }
+    .cat-badge.ready { background: #e0f2fe; color: #075985; }
     .badge {
       padding: 3px 8px;
       border-radius: 999px;
@@ -442,41 +419,13 @@
       background: #dcfce7;
       color: #166534;
     }
-    .badge.auction-live {
-      background: #fef3c7;
-      color: #92400e;
-    }
-    .badge.auction-end {
-      background: #e5e7eb;
-      color: #374151;
-    }
-    .sold-out .badge {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-    .badge-new {
-      padding: 3px 7px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      background: #fef3c7;
-      color: #92400e;
-    }
+    .badge.auction-live { background: #fef3c7; color: #92400e; }
+    .badge.auction-end { background: #e5e7eb; color: #374151; }
+    .sold-out .badge { background: #fee2e2; color: #991b1b; }
     .item-note {
       font-size: 0.8rem;
       color: #6b7280;
       margin-bottom: 8px;
-    }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      background: #f9fafb;
-      color: #111827;
-      padding: 8px 6px;
-      border-radius: 8px;
-      margin: 6px 0 10px;
-      text-align: center;
     }
     .stats-2 {
       display: grid;
@@ -485,56 +434,26 @@
       background: #fffbeb;
       border: 1px solid #fde68a;
       color: #111827;
-      padding: 8px 6px;
+      padding: 10px 8px;
       border-radius: 8px;
-      margin: 6px 0 10px;
+      margin: 8px 0;
       text-align: center;
     }
-    .stat-num {
-      font-size: 0.9rem;
-      font-weight: 800;
-    }
-    .stat-label {
-      font-size: 0.68rem;
-      color: #6b7280;
-    }
-    .bid-box {
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 10px;
-    }
+    .stat-num { font-size: 0.95rem; font-weight: 800; }
+    .stat-label { font-size: 0.7rem; color: #6b7280; }
     .bid-form {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 6px;
       margin-top: 6px;
     }
-    .bid-form input {
-      padding: 8px 10px;
-      font-size: 0.86rem;
-      font-weight: 700;
-    }
+    .bid-form input { padding: 8px 10px; font-size: 0.86rem; font-weight: 700; }
     .btn-bid {
       background: #d97706;
       color: #ffffff;
       padding: 9px 14px;
       font-size: 0.84rem;
       font-weight: 700;
-    }
-    .btn-wa-winner {
-      display: block;
-      text-decoration: none;
-      background: #16a34a;
-      color: #ffffff;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 10px;
-      width: 100%;
     }
     .btn-order {
       display: block;
@@ -546,31 +465,13 @@
       font-size: 0.86rem;
       font-weight: 700;
       text-align: center;
-      margin-bottom: 10px;
+      margin-top: 8px;
       width: 100%;
     }
     .btn-order.disabled {
       background: #e5e7eb;
       color: #6b7280;
       pointer-events: none;
-    }
-    .buyers-box {
-      background: #f9fafb;
-      color: #111827;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 10px;
-    }
-    .buyers-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: #1f2937;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
     }
     .reg-banner {
       background: #fef3c7;
@@ -601,13 +502,7 @@
       gap: 7px;
       margin-top: 6px;
     }
-    .reg-form input, .reg-form textarea {
-      padding: 7px 9px;
-      font-size: 0.82rem;
-    }
-    .reg-form textarea {
-      min-height: 52px;
-    }
+    .reg-form input { padding: 7px 9px; font-size: 0.82rem; }
     .btn-reg {
       background: #111827;
       color: #ffffff;
@@ -623,44 +518,6 @@
       font-size: 0.74rem;
       text-decoration: underline;
     }
-    .bid-history-list {
-      margin: 6px 0 0;
-      padding-left: 16px;
-      font-size: 0.78rem;
-      color: #374151;
-    }
-    .bid-history-list li {
-      margin-bottom: 3px;
-    }
-    .buyer-list {
-      margin: 0;
-      padding-left: 16px;
-      font-size: 0.82rem;
-    }
-    .buyer-list li {
-      margin-bottom: 4px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-mini-del {
-      background: #fee2e2;
-      color: #991b1b;
-      padding: 2px 6px;
-      font-size: 0.7rem;
-      border-radius: 5px;
-    }
-    .buyer-form {
-      display: grid;
-      grid-template-columns: 1fr 68px auto;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .buyer-form input {
-      padding: 7px 8px;
-      font-size: 0.82rem;
-    }
     .actions {
       display: flex;
       gap: 6px;
@@ -668,15 +525,7 @@
       margin-top: 8px;
     }
     .btn-slot { background: #e5e7eb; color: #111827; }
-    .btn-copy { background: #dbeafe; color: #1e40af; }
     .btn-del { background: #fee2e2; color: #991b1b; }
-    .msg-error {
-      background: #fee2e2;
-      color: #991b1b;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-    }
     .order-filter-row {
       display: flex;
       gap: 6px;
@@ -719,42 +568,10 @@
       color: #374151;
       white-space: nowrap;
     }
-    .tag-paid {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: #dcfce7;
-      color: #166534;
-    }
-    .tag-unpaid {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: #fee2e2;
-      color: #991b1b;
-    }
-    .tag-shipped {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: #dbeafe;
-      color: #1e40af;
-    }
-    .tag-unshipped {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: #fef3c7;
-      color: #92400e;
-    }
+    .tag-paid { background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .tag-unpaid { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .tag-shipped { background: #dbeafe; color: #1e40af; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .tag-unshipped { background: #fef3c7; color: #92400e; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -766,9 +583,7 @@
       z-index: 999;
       overflow-y: auto;
     }
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
     .modal-box {
       background: #ffffff;
       color: #111827;
@@ -788,12 +603,7 @@
       gap: 10px;
       margin-bottom: 10px;
     }
-    .modal-title {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #111827;
-    }
+    .modal-title { margin: 0; font-size: 1.15rem; font-weight: 800; color: #111827; }
     .btn-close-modal {
       background: #f3f4f6;
       color: #111827;
@@ -816,9 +626,7 @@
       .item-card { padding: 8px; }
       .item-title { font-size: 0.86rem; }
       .item-price { font-size: 0.85rem; }
-      .form-grid { grid-template-columns: 1fr; }
-      .buyer-form { grid-template-columns: 1fr; }
-      .bid-form { grid-template-columns: 1fr; }
+      .form-grid, .bid-form { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -842,13 +650,11 @@
           <button type="button" id="adminBtn" class="btn-admin" onclick="toggleAdmin()">Mod Admin</button>
         </div>
       </div>
-      <p class="hero-sub" id="roleDesc">PNK VaultTCG — Pre-Order, Ready Stock, Single Card/Slab &amp; Lelong. Klik kad untuk lihat detail penuh, slide hingga 4 gambar, dan tempah terus ke WhatsApp.</p>
+      <p class="hero-sub">PNK VaultTCG — Pre-Order, Ready Stock, Single Card/Slab &amp; Lelong. Klik kad untuk lihat detail penuh, slide hingga 4 gambar, dan tempah terus ke WhatsApp.</p>
     </div>
 
     <div id="adminFormWrap" class="card" style="display:none;">
-      <div class="section-title">
-        <span>Tambah Item Katalog</span>
-      </div>
+      <div class="section-title"><span>Tambah Item Katalog</span></div>
       <form id="preorderForm" class="form-grid">
         <div>
           <label for="itemCategory">Kategori</label>
@@ -866,11 +672,11 @@
         </div>
         <div>
           <label for="totalSlot">Jumlah Slot / Stok</label>
-          <input id="totalSlot" type="number" min="1" placeholder="Contoh: 1" required />
+          <input id="totalSlot" type="number" min="1" value="1" required />
         </div>
         <div>
           <label for="itemPrice">Harga Seunit (RM)</label>
-          <input id="itemPrice" type="number" min="0" step="0.01" placeholder="Contoh: 120.00" required />
+          <input id="itemPrice" type="number" min="0" step="0.01" required />
         </div>
         <div>
           <label for="slotNote">Catatan Ringkas (Pilihan)</label>
@@ -878,28 +684,25 @@
         </div>
         <div>
           <label for="itemImage">Link Gambar (Maks. 4 Link, Pilihan)</label>
-          <input id="itemImage" type="text" placeholder="https://img1.jpg, https://img2.jpg (jika tak upload fail)" />
+          <input id="itemImage" type="text" placeholder="https://img1.jpg, https://img2.jpg" />
         </div>
         <div class="full">
-          <label for="itemImageFile">Atau Upload Gambar Dari Peranti (Maks. 4 Gambar, Pilihan)</label>
+          <label for="itemImageFile">Atau Upload Gambar Dari Peranti (Maks. 4 Gambar)</label>
           <input id="itemImageFile" type="file" accept="image/*" multiple />
-          <span class="hint">Boleh pilih sehingga 4 gambar untuk 1 item (boleh slide). Jika fail dipilih, ia akan dimuat naik ke Supabase Storage dan mengatasi Link Gambar di atas.</span>
+          <span class="hint">Jika fail dipilih, ia dimuat naik ke Supabase Storage bucket product-images.</span>
         </div>
         <div class="full">
           <button type="submit" id="submitItemBtn" class="btn-primary">+ Tambah Item Baharu</button>
         </div>
       </form>
-      <input id="editImageFileInput" type="file" accept="image/*" multiple style="display:none;" />
     </div>
 
     <div id="adminAuctionWrap" class="card" style="display:none;">
-      <div class="section-title">
-        <span>Tambah Item Lelong / Auction (Khusus Admin)</span>
-      </div>
+      <div class="section-title"><span>Tambah Item Lelong / Auction (Khusus Admin)</span></div>
       <form id="auctionForm" class="form-grid-3">
         <div>
           <label for="aucTitle">Nama Kad / Slab Lelong</label>
-          <input id="aucTitle" type="text" placeholder="Contoh: Shanks Manga PSA 10" required />
+          <input id="aucTitle" type="text" required />
         </div>
         <div>
           <label for="aucCategory">Kategori Kad</label>
@@ -912,7 +715,7 @@
         </div>
         <div>
           <label for="aucStartPrice">Harga Mula Bid (RM)</label>
-          <input id="aucStartPrice" type="number" min="0" step="0.01" placeholder="Contoh: 150.00" required />
+          <input id="aucStartPrice" type="number" min="0" step="0.01" required />
         </div>
         <div>
           <label for="aucIncrement">Kenaikan Min. Bid (RM)</label>
@@ -924,21 +727,20 @@
         </div>
         <div>
           <label for="aucCondition">Kondisi / Gred / Catatan</label>
-          <input id="aucCondition" type="text" placeholder="Contoh: PSA 10 / Mint / COD Tanjung Malim" />
+          <input id="aucCondition" type="text" />
         </div>
         <div>
-          <label for="aucImage">Link Gambar (Maks. 4 Link, Pilihan)</label>
-          <input id="aucImage" type="text" placeholder="https://img1.jpg, https://img2.jpg" />
+          <label for="aucImage">Link Gambar (Maks. 4 Link)</label>
+          <input id="aucImage" type="text" />
         </div>
         <div class="full" style="grid-column: span 2;">
-          <label for="aucImageFile">Atau Upload Gambar Lelong Dari Peranti (Maks. 4 Gambar, Pilihan)</label>
+          <label for="aucImageFile">Atau Upload Gambar Lelong</label>
           <input id="aucImageFile" type="file" accept="image/*" multiple />
         </div>
         <div class="full">
           <button type="submit" id="submitAuctionBtn" class="btn-primary">+ Buka Item Lelong Baharu</button>
         </div>
       </form>
-      <input id="editAuctionImageInput" type="file" accept="image/*" multiple style="display:none;" />
     </div>
 
     <div id="adminBiddersWrap" class="card" style="display:none;">
@@ -956,56 +758,12 @@
         <span>Rekod Detail Pembeli (Khusus Admin)</span>
         <span id="ordersSummary" class="status-pill">0 Rekod</span>
       </div>
-
-      <form id="buyerOrderForm" class="form-grid-3" style="margin-bottom:16px;">
-        <div>
-          <label for="orderItemSelect">Item Dibeli</label>
-          <select id="orderItemSelect" required></select>
-        </div>
-        <div>
-          <label for="orderBuyerName">Nama Pembeli</label>
-          <input id="orderBuyerName" type="text" placeholder="Nama penuh pembeli" required />
-        </div>
-        <div>
-          <label for="orderBuyerPhone">No. Telefon</label>
-          <input id="orderBuyerPhone" type="text" placeholder="Contoh: 012-3456789" required />
-        </div>
-        <div>
-          <label for="orderBuyerQty">Kuantiti (pcs)</label>
-          <input id="orderBuyerQty" type="number" min="1" value="1" required />
-        </div>
-        <div>
-          <label for="orderPaymentStatus">Status Payment</label>
-          <select id="orderPaymentStatus">
-            <option value="Belum Bayar">Belum Bayar</option>
-            <option value="Deposit">Deposit</option>
-            <option value="Full Paid">Full Paid</option>
-          </select>
-        </div>
-        <div>
-          <label for="orderShippingStatus">Status Pos</label>
-          <select id="orderShippingStatus">
-            <option value="Belum Pos">Belum Pos</option>
-            <option value="Sudah Pos">Sudah Pos</option>
-            <option value="COD / Selesai">COD / Selesai</option>
-          </select>
-        </div>
-        <div class="full">
-          <label for="orderBuyerAddress">Alamat Lengkap / Lokasi COD</label>
-          <textarea id="orderBuyerAddress" placeholder="Alamat pos lengkap atau lokasi COD..." required></textarea>
-        </div>
-        <div class="full">
-          <button type="submit" id="submitOrderBtn" class="btn-primary">+ Simpan Rekod Detail Pembeli</button>
-        </div>
-      </form>
-
       <div class="order-filter-row">
         <button type="button" class="mini-tab active" data-ofilter="ALL" onclick="setOrderFilter('ALL')">Semua</button>
         <button type="button" class="mini-tab" data-ofilter="UNPAID" onclick="setOrderFilter('UNPAID')">Belum Bayar</button>
         <button type="button" class="mini-tab" data-ofilter="UNSHIPPED" onclick="setOrderFilter('UNSHIPPED')">Belum Pos</button>
         <button type="button" class="mini-tab" data-ofilter="SHIPPED" onclick="setOrderFilter('SHIPPED')">Sudah Pos</button>
       </div>
-
       <div id="ordersTableContainer" class="orders-table-wrap">
         <p class="sub" style="padding:12px; margin:0;">Memuatkan rekod pembeli...</p>
       </div>
@@ -1023,14 +781,12 @@
         <button type="button" class="filter-btn" data-cat="Ready Stock" onclick="setCategoryFilter('Ready Stock')">Ready Stock</button>
         <button type="button" class="filter-btn" data-cat="Single Card" onclick="setCategoryFilter('Single Card')">Single Card</button>
       </div>
-
       <div id="singleSubFilterBar" class="sub-filter-bar" style="display:none;">
         <button type="button" class="sub-filter-btn active" data-subcat="ALL" onclick="setSingleSubFilter('ALL')">Semua Single</button>
         <button type="button" class="sub-filter-btn" data-subcat="One Piece" onclick="setSingleSubFilter('One Piece')">1. One Piece</button>
         <button type="button" class="sub-filter-btn" data-subcat="Marvel" onclick="setSingleSubFilter('Marvel')">2. Marvel</button>
         <button type="button" class="sub-filter-btn" data-subcat="Pokemon" onclick="setSingleSubFilter('Pokemon')">3. Pokémon</button>
       </div>
-
       <div id="listContainer">
         <div class="card"><p class="sub" style="margin:0;">Sedang memuatkan data...</p></div>
       </div>
@@ -1043,7 +799,6 @@
     </div>
   </div>
 
-  <!-- Modal Detail Item / Lelong Bila Kad Diklik -->
   <div id="detailModal" class="modal-backdrop" onclick="handleBackdropClick(event)">
     <div id="detailModalBox" class="modal-box"></div>
   </div>
@@ -1057,7 +812,7 @@
     const WHATSAPP_NUMBER = '60129456492';
     const MAX_IMAGES = 4;
     const BIDDER_STORAGE_KEY = 'pnk_vaulttcg_registered_bidder';
-
+    const ADMIN_SESSION_KEY = 'pa_optcg_admin_unlocked';
     const CATEGORY_CYCLE = [
       'Pre-Order',
       'Ready Stock',
@@ -1066,7 +821,6 @@
       'Single Card - Pokemon'
     ];
 
-    const ADMIN_SESSION_KEY = 'pa_optcg_admin_unlocked';
     let isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
     let activeMainSection = 'CATALOG';
     let activeCategory = 'ALL';
@@ -1076,554 +830,53 @@
     let auctionItems = [];
     let auctionBidders = [];
     let buyerOrders = [];
-    let supabaseClient = null;
-    let pendingEditImageIdx = null;
-    let pendingEditAuctionIdx = null;
     let activeModalTarget = null;
     let editingBidderProfile = false;
+
+    const supabaseClient = window.supabase?.createClient
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
 
     const listContainer = document.getElementById('listContainer');
     const auctionContainer = document.getElementById('auctionContainer');
     const catalogSection = document.getElementById('catalogSection');
     const auctionSection = document.getElementById('auctionSection');
-    const tabCatalog = document.getElementById('tabCatalog');
-    const tabAuction = document.getElementById('tabAuction');
+    const roleBadge = document.getElementById('roleBadge');
+    const adminBtn = document.getElementById('adminBtn');
     const detailModal = document.getElementById('detailModal');
     const detailModalBox = document.getElementById('detailModalBox');
-    const roleBadge = document.getElementById('roleBadge');
-    const roleDesc = document.getElementById('roleDesc');
-    const adminBtn = document.getElementById('adminBtn');
-    const adminFormWrap = document.getElementById('adminFormWrap');
-    const adminAuctionWrap = document.getElementById('adminAuctionWrap');
-    const adminBiddersWrap = document.getElementById('adminBiddersWrap');
-    const adminOrdersWrap = document.getElementById('adminOrdersWrap');
-    const biddersTableContainer = document.getElementById('biddersTableContainer');
-    const biddersSummary = document.getElementById('biddersSummary');
-    const singleSubFilterBar = document.getElementById('singleSubFilterBar');
-    const orderItemSelect = document.getElementById('orderItemSelect');
-    const ordersTableContainer = document.getElementById('ordersTableContainer');
-    const ordersSummary = document.getElementById('ordersSummary');
-    const submitItemBtn = document.getElementById('submitItemBtn');
-    const submitAuctionBtn = document.getElementById('submitAuctionBtn');
-    const submitOrderBtn = document.getElementById('submitOrderBtn');
-    const editImageFileInput = document.getElementById('editImageFileInput');
-    const editAuctionImageInput = document.getElementById('editAuctionImageInput');
 
-    function getRegisteredBidder() {
-      try {
-        const raw = localStorage.getItem(BIDDER_STORAGE_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.full_name && parsed.phone && parsed.address) {
-          return {
-            full_name: String(parsed.full_name).trim(),
-            phone: String(parsed.phone).trim(),
-            address: String(parsed.address).trim()
-          };
-        }
-      } catch (_) {}
-      return null;
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    function saveRegisteredBidder(profile) {
-      localStorage.setItem(BIDDER_STORAGE_KEY, JSON.stringify({
-        full_name: String(profile.full_name || '').trim(),
-        phone: String(profile.phone || '').trim(),
-        address: String(profile.address || '').trim()
-      }));
+    function parseImages(raw) {
+      if (!raw) return [];
+      if (Array.isArray(raw)) return raw.filter(Boolean).slice(0, MAX_IMAGES);
+      return String(raw).split(',').map(s => s.trim()).filter(Boolean).slice(0, MAX_IMAGES);
     }
 
-    function clearRegisteredBidder() {
-      localStorage.removeItem(BIDDER_STORAGE_KEY);
-      editingBidderProfile = false;
-      renderDetailModal();
-    }
+    function syncAdminUI() {
+      roleBadge.textContent = isAdmin ? 'Mod Admin Aktif' : 'Mod Lihat Sahaja';
+      roleBadge.classList.toggle('admin', isAdmin);
+      adminBtn.textContent = isAdmin ? 'Keluar Admin' : 'Mod Admin';
+      adminBtn.className = isAdmin ? 'btn-logout' : 'btn-admin';
 
-    function submitBidderRegistration(e) {
-      e.preventDefault();
-      const fullName = document.getElementById('regFullName').value.trim();
-      const phone = document.getElementById('regPhone').value.trim();
-      const address = document.getElementById('regAddress').value.trim();
-      if (!fullName || !phone || !address) {
-        alert('Sila lengkapkan Nama Penuh, No. Telefon dan Alamat untuk mendaftar.');
-        return;
-      }
-      saveRegisteredBidder({ full_name: fullName, phone, address });
-      editingBidderProfile = false;
-      alert('Pendaftaran berjaya! Anda kini boleh lawan bid terus dalam app.');
-      renderDetailModal();
-    }
-
-    function parseImages(rawVal) {
-      if (!rawVal) return [];
-      const text = String(rawVal).trim();
-      if (!text) return [];
-      if (text.startsWith('[')) {
-        try {
-          const arr = JSON.parse(text);
-          if (Array.isArray(arr)) {
-            return arr.map(x => String(x || '').trim()).filter(Boolean).slice(0, MAX_IMAGES);
-          }
-        } catch (_) {}
-      }
-      return text
-        .split(/[\n,]+/)
-        .map(s => s.trim())
-        .filter(Boolean)
-        .slice(0, MAX_IMAGES);
-    }
-
-    function serializeImages(urls) {
-      const clean = (Array.isArray(urls) ? urls : [])
-        .map(s => String(s || '').trim())
-        .filter(Boolean)
-        .slice(0, MAX_IMAGES);
-      return JSON.stringify(clean);
-    }
-
-    async function resolveImagesInput(fileList, typedUrlText) {
-      const files = fileList ? Array.from(fileList).slice(0, MAX_IMAGES) : [];
-      if (files.length > 0) {
-        const uploadedUrls = [];
-        for (const f of files) {
-          const url = await uploadImageToStorage(f);
-          if (url) uploadedUrls.push(url);
-        }
-        return uploadedUrls.slice(0, MAX_IMAGES);
-      }
-      return parseImages(typedUrlText);
-    }
-
-    function slideTrackTo(trackId, idx) {
-      const track = document.getElementById(trackId);
-      if (!track) return;
-      const totalSlides = track.children.length;
-      if (!totalSlides) return;
-      const safeIdx = ((idx % totalSlides) + totalSlides) % totalSlides;
-      track.scrollTo({ left: safeIdx * track.clientWidth, behavior: 'smooth' });
-      updateSliderDots(trackId, safeIdx);
-    }
-
-    function stepSlide(e, trackId, delta) {
-      e.stopPropagation();
-      const track = document.getElementById(trackId);
-      if (!track) return;
-      const totalSlides = track.children.length;
-      if (!totalSlides) return;
-      const currIdx = track.clientWidth > 0 ? Math.round(track.scrollLeft / track.clientWidth) : 0;
-      slideTrackTo(trackId, currIdx + delta);
-    }
-
-    function updateSliderDots(trackId, activeIdx) {
-      const dotsWrap = document.getElementById(trackId + '-dots');
-      if (!dotsWrap) return;
-      Array.from(dotsWrap.children).forEach((dot, i) => {
-        dot.classList.toggle('active', i === activeIdx);
+      const display = isAdmin ? 'block' : 'none';
+      ['adminFormWrap', 'adminAuctionWrap', 'adminBiddersWrap', 'adminOrdersWrap'].forEach(id => {
+        document.getElementById(id).style.display = display;
       });
-    }
-
-    function onSliderScroll(trackId) {
-      const track = document.getElementById(trackId);
-      if (!track || !track.clientWidth) return;
-      const idx = Math.round(track.scrollLeft / track.clientWidth);
-      updateSliderDots(trackId, idx);
-    }
-
-    function buildSliderHtml(trackId, images, altText) {
-      const imgs = (images || []).slice(0, MAX_IMAGES);
-      if (!imgs.length) {
-        return `<div class="slider-wrap"><div class="img-placeholder">Tiada Gambar</div></div>`;
-      }
-      const slidesHtml = imgs.map(src => `
-        <div class="slider-slide">
-          <img src="${escapeAttr(src)}" alt="${escapeAttr(altText)}" class="product-img" loading="lazy" />
-        </div>
-      `).join('');
-
-      const arrowsHtml = imgs.length > 1 ? `
-        <button type="button" class="slide-arrow prev" onclick="stepSlide(event, '${escapeAttr(trackId)}', -1)" aria-label="Gambar sebelum">&#8249;</button>
-        <button type="button" class="slide-arrow next" onclick="stepSlide(event, '${escapeAttr(trackId)}', 1)" aria-label="Gambar seterusnya">&#8250;</button>
-        <div id="${escapeAttr(trackId)}-dots" class="slide-dots" onclick="event.stopPropagation()">
-          ${imgs.map((_, i) => `<span class="slide-dot ${i === 0 ? 'active' : ''}" onclick="slideTrackTo('${escapeAttr(trackId)}', ${i})"></span>`).join('')}
-        </div>
-      ` : '';
-
-      return `
-        <div class="slider-wrap">
-          <div id="${escapeAttr(trackId)}" class="slider-track" onscroll="onSliderScroll('${escapeAttr(trackId)}')">
-            ${slidesHtml}
-          </div>
-          ${arrowsHtml}
-        </div>
-      `;
-    }
-
-    function openDetailModal(type, id) {
-      activeModalTarget = { type, id };
-      editingBidderProfile = false;
-      renderDetailModal();
-      detailModal.classList.add('open');
-    }
-
-    function closeDetailModal() {
-      activeModalTarget = null;
-      editingBidderProfile = false;
-      detailModal.classList.remove('open');
-      detailModalBox.innerHTML = '';
-    }
-
-    function handleBackdropClick(e) {
-      if (e.target === detailModal) {
-        closeDetailModal();
-      }
-    }
-
-    function renderDetailModal() {
-      if (!activeModalTarget) return;
-      if (activeModalTarget.type === 'item') {
-        const itemIdx = items.findIndex(x => x.id === activeModalTarget.id);
-        if (itemIdx === -1) { closeDetailModal(); return; }
-        const item = items[itemIdx];
-        const cat = normalizeCategory(item.category);
-        const bought = getBoughtQty(item);
-        const total = Math.max(1, Number(item.total) || 1);
-        const available = Math.max(0, total - bought);
-        const isSoldOut = available === 0;
-        const showNewBadge = isRecentItem(item.created_at);
-        const imgs = parseImages(item.image_url);
-
-        const orderBtnHtml = isSoldOut
-          ? `<span class="btn-order disabled">SOLD OUT</span>`
-          : `<a href="${escapeAttr(getWhatsAppOrderUrl(item, available))}" target="_blank" rel="noopener noreferrer" class="btn-order">Order Now (WhatsApp)</a>`;
-
-        const buyers = Array.isArray(item.buyers) ? item.buyers : [];
-        const buyersHtml = buyers.length
-          ? `<ol class="buyer-list">` + buyers.map((b, bIdx) => `
-              <li>
-                <span><strong>${escapeHtml(b.name)}</strong> (${Number(b.qty)})</span>
-                ${isAdmin ? `<button type="button" class="btn-mini-del" onclick="removeBuyer(${itemIdx}, ${bIdx})">x</button>` : ''}
-              </li>
-            `).join('') + `</ol>`
-          : `<div class="item-note" style="margin:0;">Belum ada pembeli.</div>`;
-
-        const buyerFormHtml = isAdmin ? `
-          <form class="buyer-form" onsubmit="addBuyer(event, ${itemIdx})">
-            <input type="text" id="buyerName-${itemIdx}" placeholder="Nama pembeli" required />
-            <input type="number" id="buyerQty-${itemIdx}" min="1" value="1" required />
-            <button type="submit" class="btn-slot">+</button>
-          </form>
-        ` : '';
-
-        const adminActionsHtml = isAdmin ? `
-          <div class="actions">
-            <button type="button" class="btn-slot" onclick="toggleCategory(${itemIdx})">Tukar Kat.</button>
-            <button type="button" class="btn-copy" onclick="copyPromoText('${escapeAttr(item.id)}')">Copy</button>
-            <button type="button" class="btn-slot" onclick="editPrice(${itemIdx})">Harga</button>
-            <button type="button" class="btn-slot" onclick="uploadImageForItem(${itemIdx})">Upload Gbr (Max 4)</button>
-            <button type="button" class="btn-slot" onclick="editImageUrl(${itemIdx})">Link Gbr</button>
-            <button type="button" class="btn-slot" onclick="changeTotal(${itemIdx}, 1)">+1</button>
-            <button type="button" class="btn-slot" onclick="changeTotal(${itemIdx}, -1)">-1</button>
-            <button type="button" class="btn-del" onclick="deleteItem(${itemIdx})">Padam</button>
-          </div>
-        ` : '';
-
-        detailModalBox.innerHTML = `
-          <div class="modal-head">
-            <h2 class="modal-title">${escapeHtml(item.name)}</h2>
-            <button type="button" class="btn-close-modal" onclick="closeDetailModal()">✕</button>
-          </div>
-          ${buildSliderHtml('modal-slide-' + item.id, imgs, item.name)}
-          <div class="badge-row">
-            <span class="${getCategoryBadgeClass(cat)}">${escapeHtml(formatCategoryDisplay(cat))}</span>
-            ${showNewBadge ? `<span class="badge-new">NEW</span>` : ''}
-            <span class="badge">${isSoldOut ? 'SOLD OUT' : available + ' AVAIL'}</span>
-          </div>
-          <div class="item-price" style="font-size:1.05rem; margin-bottom:6px;">${escapeHtml(formatPrice(item.price))}</div>
-          ${item.note ? `<div class="item-note">${escapeHtml(item.note)}</div>` : ''}
-          <div class="stats">
-            <div><div class="stat-num">${total}</div><div class="stat-label">Slot</div></div>
-            <div><div class="stat-num">${bought}</div><div class="stat-label">Beli</div></div>
-            <div><div class="stat-num">${available}</div><div class="stat-label">Baki</div></div>
-          </div>
-          ${orderBtnHtml}
-          <div class="buyers-box">
-            <div class="buyers-title">Pembeli (${buyers.length})</div>
-            ${buyersHtml}
-            ${buyerFormHtml}
-          </div>
-          ${adminActionsHtml}
-        `;
-      } else if (activeModalTarget.type === 'auction') {
-        const aucIdx = auctionItems.findIndex(x => x.id === activeModalTarget.id);
-        if (aucIdx === -1) { closeDetailModal(); return; }
-        const auc = auctionItems[aucIdx];
-        const isClosed = auc.status === 'CLOSED';
-        const cat = normalizeCategory(auc.category);
-        const startPrice = Number(auc.start_price) || 0;
-        const currentBid = Math.max(startPrice, Number(auc.current_bid) || 0);
-        const inc = Math.max(1, Number(auc.bid_increment) || 5);
-        const suggestedBid = auc.highest_bidder ? (currentBid + inc).toFixed(2) : currentBid.toFixed(2);
-        const imgs = parseImages(auc.image_url);
-        const bidderProfile = getRegisteredBidder();
-
-        const itemBids = auctionBidders.filter(b => b.auction_id === auc.id);
-        const historyHtml = itemBids.length
-          ? `<ol class="bid-history-list">` + itemBids.slice(0, 6).map(b => `
-              <li><strong>${escapeHtml(b.full_name)}</strong> — RM ${Number(b.bid_amount || 0).toFixed(2)}</li>
-            `).join('') + `</ol>`
-          : `<div class="item-note" style="margin:4px 0 0;">Belum ada rekod bid.</div>`;
-
-        let bidSectionHtml = '';
-        if (isClosed) {
-          const waWinnerHref = auc.highest_bidder
-            ? getWhatsAppWinnerUrl(auc)
-            : '';
-          bidSectionHtml = `
-            <div class="bid-box">
-              <div class="item-note" style="text-align:center; font-weight:800; color:#111827; margin-bottom:8px;">Lelongan Ditutup</div>
-              ${waWinnerHref ? `<a href="${escapeAttr(waWinnerHref)}" target="_blank" rel="noopener noreferrer" class="btn-wa-winner">Hantar Detail Pemenang ke WhatsApp</a>` : ''}
-            </div>
-          `;
-        } else if (!bidderProfile || editingBidderProfile) {
-          bidSectionHtml = `
-            <div class="bid-box">
-              <div class="buyers-title"><span>Daftar Pembida Wajib (Anti-Scam)</span></div>
-              <div class="reg-banner">Sila isi nama penuh, no. telefon &amp; alamat untuk daftar sekali sebelum mula lawan bid dalam app.</div>
-              <form class="reg-form" onsubmit="submitBidderRegistration(event)">
-                <input type="text" id="regFullName" placeholder="Nama Penuh (ikut IC / sebenar)" value="${escapeAttr(bidderProfile?.full_name || '')}" required />
-                <input type="text" id="regPhone" placeholder="No. Telefon (Contoh: 012-3456789)" value="${escapeAttr(bidderProfile?.phone || '')}" required />
-                <textarea id="regAddress" placeholder="Alamat Penuh / Lokasi COD" required>${escapeHtml(bidderProfile?.address || '')}</textarea>
-                <button type="submit" class="btn-reg">Daftar &amp; Mula Bid</button>
-              </form>
-            </div>
-          `;
-        } else {
-          bidSectionHtml = `
-            <div class="bid-box">
-              <div class="reg-profile-box">
-                <div>
-                  <div><strong>Pembida Berdaftar:</strong> ${escapeHtml(bidderProfile.full_name)}</div>
-                  <div><strong>Tel:</strong> ${escapeHtml(bidderProfile.phone)}</div>
-                </div>
-                <div>
-                  <button type="button" class="btn-link-sm" onclick="editingBidderProfile=true; renderDetailModal();">Ubah</button>
-                  <button type="button" class="btn-link-sm" style="color:#991b1b;" onclick="clearRegisteredBidder()">Reset</button>
-                </div>
-              </div>
-              <div class="buyers-title"><span>Lawan Bid Dalam App (Min. RM ${Number(auc.highest_bidder ? currentBid + inc : currentBid).toFixed(2)})</span></div>
-              <form class="bid-form" onsubmit="submitLiveAppBid(event, ${aucIdx})">
-                <input type="number" id="bidAmount-${aucIdx}" step="0.01" min="0" value="${escapeAttr(suggestedBid)}" required />
-                <button type="submit" id="bidSubmitBtn-${aucIdx}" class="btn-bid">Hantar Bid</button>
-              </form>
-            </div>
-          `;
-        }
-
-        const adminAucActions = isAdmin ? `
-          <div class="actions">
-            ${auc.highest_bidder ? `<a href="${escapeAttr(getWhatsAppWinnerUrl(auc))}" target="_blank" rel="noopener noreferrer" class="btn-wa-winner" style="margin-bottom:4px;">Send Detail Winner ke WhatsApp</a>` : ''}
-            <button type="button" class="btn-slot" onclick="adminSetHighestBid(${aucIdx})">Set Bid</button>
-            <button type="button" class="btn-slot" onclick="toggleAuctionStatus(${aucIdx})">${isClosed ? 'Buka Lelong' : 'Tutup &amp; Send Winner'}</button>
-            <button type="button" class="btn-slot" onclick="uploadImageForAuction(${aucIdx})">Upload Gbr (Max 4)</button>
-            <button type="button" class="btn-del" onclick="deleteAuctionItem(${aucIdx})">Padam</button>
-          </div>
-        ` : '';
-
-        detailModalBox.innerHTML = `
-          <div class="modal-head">
-            <h2 class="modal-title">${escapeHtml(auc.title)}</h2>
-            <button type="button" class="btn-close-modal" onclick="closeDetailModal()">✕</button>
-          </div>
-          ${buildSliderHtml('modal-auc-slide-' + auc.id, imgs, auc.title)}
-          <div class="badge-row">
-            <span class="${getCategoryBadgeClass(cat)}">${escapeHtml(formatCategoryDisplay(cat))}</span>
-            <span class="badge ${isClosed ? 'auction-end' : 'auction-live'}">${isClosed ? 'CLOSED' : 'LIVE BID'}</span>
-          </div>
-          <div class="item-price" style="font-size:1.05rem; margin-bottom:6px;">Bid Semasa: RM ${currentBid.toFixed(2)}</div>
-          ${auc.condition_note ? `<div class="item-note">${escapeHtml(auc.condition_note)}</div>` : ''}
-          <div class="stats-2">
-            <div><div class="stat-num">RM ${startPrice.toFixed(2)}</div><div class="stat-label">Harga Mula</div></div>
-            <div><div class="stat-num">+RM ${inc.toFixed(2)}</div><div class="stat-label">Min. Kenaikan</div></div>
-          </div>
-          <div class="buyers-box" style="margin-bottom:10px;">
-            <div style="font-size:0.82rem;"><strong>Highest Bidder:</strong> ${escapeHtml(auc.highest_bidder || 'Belum ada bid')}</div>
-            <div style="font-size:0.78rem; color:#6b7280; margin-top:4px;"><strong>Tamat:</strong> ${escapeHtml(formatEndsAt(auc.ends_at))}</div>
-            <div style="margin-top:8px; font-size:0.78rem; font-weight:700; color:#1f2937;">Sejarah Bid Terkini:</div>
-            ${historyHtml}
-          </div>
-          ${bidSectionHtml}
-          ${adminAucActions}
-        `;
-      }
-    }
-
-    function setMainSection(sec) {
-      activeMainSection = sec;
-      const isAuc = sec === 'AUCTION';
-      tabCatalog.classList.toggle('active', !isAuc);
-      tabAuction.classList.toggle('active', isAuc);
-      catalogSection.style.display = isAuc ? 'none' : 'block';
-      auctionSection.style.display = isAuc ? 'block' : 'none';
-      if (isAuc) {
-        loadAuctionItems();
-        loadAuctionBidders();
-      }
-    }
-
-    function normalizeCategory(cat) {
-      const val = String(cat || '').trim();
-      if (val === 'Ready Stock') return 'Ready Stock';
-      if (val === 'Single Card - One Piece') return 'Single Card - One Piece';
-      if (val === 'Single Card - Marvel') return 'Single Card - Marvel';
-      if (val === 'Single Card - Pokemon' || val === 'Single Card - Pokémon') return 'Single Card - Pokemon';
-      if (val === 'Single Card') return 'Single Card - One Piece';
-      return 'Pre-Order';
-    }
-
-    function isSingleCardCategory(cat) {
-      return normalizeCategory(cat).startsWith('Single Card');
-    }
-
-    function getSingleSubCategory(cat) {
-      const norm = normalizeCategory(cat);
-      if (norm === 'Single Card - One Piece') return 'One Piece';
-      if (norm === 'Single Card - Marvel') return 'Marvel';
-      if (norm === 'Single Card - Pokemon') return 'Pokemon';
-      return '';
-    }
-
-    function formatCategoryDisplay(cat) {
-      const norm = normalizeCategory(cat);
-      if (norm === 'Single Card - Pokemon') return 'Single • Pokémon';
-      if (norm === 'Single Card - One Piece') return 'Single • One Piece';
-      if (norm === 'Single Card - Marvel') return 'Single • Marvel';
-      return norm;
-    }
-
-    function getCategoryBadgeClass(cat) {
-      const norm = normalizeCategory(cat);
-      if (norm === 'Ready Stock') return 'cat-badge ready';
-      if (norm === 'Single Card - One Piece') return 'cat-badge onepiece';
-      if (norm === 'Single Card - Marvel') return 'cat-badge marvel';
-      if (norm === 'Single Card - Pokemon') return 'cat-badge pokemon';
-      return 'cat-badge';
-    }
-
-    function initSupabase() {
-      if (!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.includes('TAMPAL_KUNCI')) {
-        listContainer.innerHTML = '<div class="card"><div class="msg-error">Sila tampal kunci SUPABASE_ANON_KEY anda dalam fail index.html.</div></div>';
-        return false;
-      }
-      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      return true;
-    }
-
-    async function uploadImageToStorage(file) {
-      if (!file || !supabaseClient) return '';
-      const rawExt = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
-      const ext = rawExt || 'jpg';
-      const filePath = `items/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-
-      const { error: uploadError } = await supabaseClient.storage
-        .from(STORAGE_BUCKET)
-        .upload(filePath, file, {
-          contentType: file.type || `image/${ext}`,
-          upsert: false
-        });
-
-      if (uploadError) {
-        throw new Error('Gagal upload gambar ke Storage: ' + uploadError.message);
-      }
-
-      const { data: publicData } = supabaseClient.storage
-        .from(STORAGE_BUCKET)
-        .getPublicUrl(filePath);
-
-      return publicData?.publicUrl || '';
-    }
-
-    function populateOrderItemDropdown() {
-      if (!orderItemSelect) return;
-      const options = items.map(it => {
-        const cat = normalizeCategory(it.category);
-        return `<option value="${escapeAttr(it.id)}" data-name="${escapeAttr(it.name)}" data-cat="${escapeAttr(cat)}">${escapeHtml(it.name)} [${escapeHtml(formatCategoryDisplay(cat))}]</option>`;
-      });
-      auctionItems.forEach(auc => {
-        options.push(`<option value="${escapeAttr(auc.id)}" data-name="${escapeAttr(auc.title + ' (Lelong)')}" data-cat="${escapeAttr(normalizeCategory(auc.category))}">${escapeHtml(auc.title)} [Lelong]</option>`);
-      });
-      options.push(`<option value="" data-name="Item Manual" data-cat="Pre-Order">Lain-lain / Item Manual</option>`);
-      orderItemSelect.innerHTML = options.join('');
-    }
-
-    function updateAdminUI() {
-      if (isAdmin) {
-        roleBadge.textContent = 'Mod Admin Aktif';
-        roleBadge.className = 'status-pill admin';
-        roleDesc.textContent = 'PNK VaultTCG Panel Admin — tambah item katalog & lelongan, semak rekod pembida berdaftar, dan rekod detail pembeli.';
-        adminBtn.textContent = 'Keluar Admin';
-        adminBtn.className = 'btn-logout';
-        adminFormWrap.style.display = 'block';
-        adminAuctionWrap.style.display = 'block';
-        adminBiddersWrap.style.display = 'block';
-        adminOrdersWrap.style.display = 'block';
-        populateOrderItemDropdown();
-        loadAuctionBidders();
-        loadBuyerOrders();
-        loadAuctionItems();
-      } else {
-        roleBadge.textContent = 'Mod Lihat Sahaja';
-        roleBadge.className = 'status-pill';
-        roleDesc.textContent = 'PNK VaultTCG — Pre-Order, Ready Stock, Single Card/Slab & Lelong. Klik kad untuk lihat detail penuh, slide hingga 4 gambar, dan tempah terus ke WhatsApp.';
-        adminBtn.textContent = 'Mod Admin';
-        adminBtn.className = 'btn-admin';
-        adminFormWrap.style.display = 'none';
-        adminAuctionWrap.style.display = 'none';
-        adminBiddersWrap.style.display = 'none';
-        adminOrdersWrap.style.display = 'none';
-      }
-      renderItems();
-      renderAuctionItems();
-      if (activeModalTarget) renderDetailModal();
-    }
-
-    function setCategoryFilter(cat) {
-      activeCategory = cat;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.cat === cat);
-      });
-      if (cat === 'Single Card') {
-        singleSubFilterBar.style.display = 'flex';
-      } else {
-        singleSubFilterBar.style.display = 'none';
-        activeSingleSub = 'ALL';
-        document.querySelectorAll('.sub-filter-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.subcat === 'ALL');
-        });
-      }
-      renderItems();
-    }
-
-    function setSingleSubFilter(subCat) {
-      activeSingleSub = subCat;
-      document.querySelectorAll('.sub-filter-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.subcat === subCat);
-      });
-      renderItems();
-    }
-
-    function setOrderFilter(filterKey) {
-      activeOrderFilter = filterKey;
-      document.querySelectorAll('.mini-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.ofilter === filterKey);
-      });
-      renderBuyerOrders();
     }
 
     function toggleAdmin() {
       if (isAdmin) {
         isAdmin = false;
         sessionStorage.removeItem(ADMIN_SESSION_KEY);
-        updateAdminUI();
+        syncAdminUI();
         return;
       }
       const pin = prompt('Masukkan PIN Admin:');
@@ -1631,968 +884,433 @@
       if (pin === ADMIN_PIN) {
         isAdmin = true;
         sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
-        updateAdminUI();
+        syncAdminUI();
+        loadAdminRecords();
       } else {
-        alert('PIN salah.');
+        alert('PIN Admin tidak sah.');
       }
     }
 
-    async function loadItems() {
-      if (!supabaseClient && !initSupabase()) return;
-      const { data, error } = await supabaseClient
-        .from('preorder_items')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        listContainer.innerHTML = `<div class="card"><div class="msg-error">Gagal memuatkan data dari Supabase: ${escapeHtml(error.message)}</div></div>`;
-        return;
-      }
-      items = Array.isArray(data) ? data : [];
-      if (isAdmin) populateOrderItemDropdown();
-      renderItems();
-      if (activeModalTarget && activeModalTarget.type === 'item') renderDetailModal();
+    function setMainSection(section) {
+      activeMainSection = section;
+      document.getElementById('tabCatalog').classList.toggle('active', section === 'CATALOG');
+      document.getElementById('tabAuction').classList.toggle('active', section === 'AUCTION');
+      catalogSection.style.display = section === 'CATALOG' ? 'block' : 'none';
+      auctionSection.style.display = section === 'AUCTION' ? 'block' : 'none';
     }
 
-    async function loadAuctionItems() {
-      if (!supabaseClient && !initSupabase()) return;
-      const { data, error } = await supabaseClient
-        .from('auction_items')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        auctionContainer.innerHTML = `<div class="card"><div class="msg-error">Gagal memuatkan item lelongan: ${escapeHtml(error.message)}</div></div>`;
-        return;
-      }
-      auctionItems = Array.isArray(data) ? data : [];
-      if (isAdmin) populateOrderItemDropdown();
-      renderAuctionItems();
-      if (activeModalTarget && activeModalTarget.type === 'auction') renderDetailModal();
+    function setCategoryFilter(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.cat === cat));
+      document.getElementById('singleSubFilterBar').style.display = cat === 'Single Card' ? 'flex' : 'none';
+      renderCatalog();
     }
 
-    async function loadAuctionBidders() {
-      if (!supabaseClient && !initSupabase()) return;
-      const { data, error } = await supabaseClient
-        .from('auction_bidders')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        if (isAdmin) {
-          biddersTableContainer.innerHTML = `<div class="msg-error" style="margin:10px;">Gagal memuatkan rekod pembida: ${escapeHtml(error.message)}</div>`;
-        }
-        return;
-      }
-      auctionBidders = Array.isArray(data) ? data : [];
-      if (isAdmin) renderAuctionBiddersTable();
-      if (activeModalTarget && activeModalTarget.type === 'auction') renderDetailModal();
+    function setSingleSubFilter(sub) {
+      activeSingleSub = sub;
+      document.querySelectorAll('.sub-filter-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.subcat === sub));
+      renderCatalog();
     }
 
-    function renderAuctionBiddersTable() {
-      if (!isAdmin) return;
-      biddersSummary.textContent = `${auctionBidders.length} Rekod Bid`;
-
-      if (!auctionBidders.length) {
-        biddersTableContainer.innerHTML = `<p class="sub" style="padding:12px; margin:0;">Belum ada pembida berdaftar yang menghantar bid.</p>`;
-        return;
-      }
-
-      const rowsHtml = auctionBidders.map(b => {
-        const auc = auctionItems.find(a => a.id === b.auction_id);
-        const aucTitle = auc ? auc.title : b.auction_id;
-        return `
-          <tr>
-            <td>
-              <strong>${escapeHtml(b.full_name)}</strong><br/>
-              <span style="color:#374151;">${escapeHtml(b.phone)}</span>
-            </td>
-            <td style="max-width:210px; white-space:pre-line; color:#374151;">${escapeHtml(b.address)}</td>
-            <td><strong>${escapeHtml(aucTitle)}</strong></td>
-            <td><strong>RM ${Number(b.bid_amount || 0).toFixed(2)}</strong></td>
-          </tr>
-        `;
-      }).join('');
-
-      biddersTableContainer.innerHTML = `
-        <table class="orders-table">
-          <thead>
-            <tr>
-              <th>Nama Penuh &amp; No. Tel</th>
-              <th>Alamat</th>
-              <th>Item Lelong</th>
-              <th>Nilai Bid</th>
-            </tr>
-          </thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
-      `;
+    function buildSliderHtml(images, title, stopProp = true) {
+      const guard = stopProp ? 'event.stopPropagation();' : '';
+      if (!images.length) return `<div class="slider-wrap"><div class="img-placeholder">Tiada Gambar</div></div>`;
+      const slides = images.map(url => `<div class="slider-slide"><img class="product-img" src="${escapeHtml(url)}" alt="${escapeHtml(title)}" loading="lazy" /></div>`).join('');
+      const arrows = images.length > 1
+        ? `<button type="button" class="slide-arrow prev" onclick="${guard}slideBy(this, -1)">‹</button>
+           <button type="button" class="slide-arrow next" onclick="${guard}slideBy(this, 1)">›</button>`
+        : '';
+      const dots = images.length > 1
+        ? `<div class="slide-dots">${images.map((_, i) => `<span class="slide-dot ${i === 0 ? 'active' : ''}" onclick="${guard}slideTo(this, ${i})"></span>`).join('')}</div>`
+        : '';
+      return `<div class="slider-wrap"><div class="slider-track">${slides}</div>${arrows}${dots}</div>`;
     }
 
-    function formatEndsAt(isoStr) {
-      if (!isoStr) return 'Tiada had masa tetap';
-      const d = new Date(isoStr);
-      if (isNaN(d.getTime())) return 'Tiada had masa tetap';
-      return d.toLocaleString('ms-MY', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-      });
+    function slideBy(btn, delta) {
+      const wrap = btn.closest('.slider-wrap');
+      const track = wrap.querySelector('.slider-track');
+      const count = track.children.length;
+      const current = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+      const next = (current + delta + count) % count;
+      track.scrollTo({ left: next * track.clientWidth, behavior: 'smooth' });
+      wrap.querySelectorAll('.slide-dot').forEach((d, idx) => d.classList.toggle('active', idx === next));
     }
 
-    function getWhatsAppWinnerUrl(auc) {
-      const cleanPhone = WHATSAPP_NUMBER.replace(/\D/g, '');
-      const catLabel = formatCategoryDisplay(auc.category);
-      const startPrice = Number(auc.start_price) || 0;
-      const finalBid = Math.max(startPrice, Number(auc.current_bid) || 0);
-      const message =
-        `PEMENANG LELONG PNK VAULTTCG!\n` +
-        `• Item: ${auc.title}\n` +
-        `• Kategori: ${catLabel}\n` +
-        `• Bid Menang: RM ${finalBid.toFixed(2)}\n` +
-        `• Nama Penuh Pemenang: ${auc.highest_bidder || '-'}\n` +
-        `• No. Telefon: ${auc.winner_phone || '-'}\n` +
-        `• Alamat: ${auc.winner_address || '-'}`;
-      return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+    function slideTo(dot, idx) {
+      const wrap = dot.closest('.slider-wrap');
+      const track = wrap.querySelector('.slider-track');
+      track.scrollTo({ left: idx * track.clientWidth, behavior: 'smooth' });
+      wrap.querySelectorAll('.slide-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
     }
 
-    async function submitLiveAppBid(e, aucIdx) {
-      e.preventDefault();
-      if (!supabaseClient && !initSupabase()) return;
-      const auc = auctionItems[aucIdx];
-      if (!auc) return;
-      if (auc.status === 'CLOSED') {
-        alert('Lelongan untuk item ini telah ditutup.');
-        return;
-      }
-
-      const bidderProfile = getRegisteredBidder();
-      if (!bidderProfile) {
-        editingBidderProfile = true;
-        renderDetailModal();
-        alert('Sila daftar Nama Penuh, No. Telefon & Alamat terlebih dahulu.');
-        return;
-      }
-
-      const amtInput = document.getElementById(`bidAmount-${aucIdx}`);
-      const submitBtn = document.getElementById(`bidSubmitBtn-${aucIdx}`);
-      const bidAmount = parseFloat(amtInput.value);
-
-      const basePrice = Math.max(Number(auc.current_bid) || 0, Number(auc.start_price) || 0);
-      const inc = Math.max(1, Number(auc.bid_increment) || 5);
-      const minValid = auc.highest_bidder ? basePrice + inc : Math.max(basePrice, Number(auc.start_price) || 0);
-
-      if (isNaN(bidAmount) || bidAmount < minValid) {
-        alert(`Tawaran bid minimum ialah RM ${minValid.toFixed(2)}.`);
-        return;
-      }
-
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Menghantar...';
-      }
-
-      try {
-        const { data: updatedAuc, error: aucErr } = await supabaseClient
-          .from('auction_items')
-          .update({
-            current_bid: bidAmount,
-            highest_bidder: bidderProfile.full_name,
-            winner_phone: bidderProfile.phone,
-            winner_address: bidderProfile.address
-          })
-          .eq('id', auc.id)
-          .select()
-          .single();
-
-        if (aucErr) {
-          alert('Gagal menghantar bid: ' + aucErr.message);
-          return;
-        }
-
-        const bidderRecord = {
-          id: 'bid-' + Date.now(),
-          auction_id: auc.id,
-          full_name: bidderProfile.full_name,
-          phone: bidderProfile.phone,
-          address: bidderProfile.address,
-          bid_amount: bidAmount
-        };
-
-        const { data: insertedBid, error: bidErr } = await supabaseClient
-          .from('auction_bidders')
-          .insert([bidderRecord])
-          .select()
-          .single();
-
-        if (!bidErr && insertedBid) {
-          auctionBidders.unshift(insertedBid);
-        }
-
-        auctionItems[aucIdx] = updatedAuc;
-        renderAuctionItems();
-        if (isAdmin) renderAuctionBiddersTable();
-        renderDetailModal();
-        alert(`Bid RM ${bidAmount.toFixed(2)} berjaya direkodkan dalam app!`);
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Hantar Bid';
-        }
-      }
+    function getRegisteredBidder() {
+      try { return JSON.parse(localStorage.getItem(BIDDER_STORAGE_KEY) || 'null'); } catch { return null; }
     }
 
-    function renderAuctionItems() {
-      if (!auctionItems.length) {
-        auctionContainer.innerHTML = `<div class="card"><p class="sub" style="margin:0;">Tiada item lelongan dibuka buat masa ini.</p></div>`;
-        return;
-      }
-
-      auctionContainer.innerHTML = `<div class="grid-list">` + auctionItems.map((auc) => {
-        const isClosed = auc.status === 'CLOSED';
-        const startPrice = Number(auc.start_price) || 0;
-        const currentBid = Math.max(startPrice, Number(auc.current_bid) || 0);
-        const imgs = parseImages(auc.image_url);
-
-        return `
-          <div class="item-card ${isClosed ? 'auction-closed' : 'auction-open'}" onclick="openDetailModal('auction', '${escapeAttr(auc.id)}')">
-            ${buildSliderHtml('grid-auc-' + auc.id, imgs, auc.title)}
-            <div class="compact-meta">
-              <div class="item-title">${escapeHtml(auc.title)}</div>
-              <div class="item-price">Bid: RM ${currentBid.toFixed(2)}</div>
-            </div>
-          </div>
-        `;
-      }).join('') + `</div>`;
+    function saveRegisteredBidder(profile) {
+      localStorage.setItem(BIDDER_STORAGE_KEY, JSON.stringify(profile));
     }
 
-    async function adminSetHighestBid(aucIdx) {
-      if (!isAdmin || !supabaseClient) return;
-      const auc = auctionItems[aucIdx];
-      const newBidder = prompt('Masukkan nama penuh pembida tertinggi (kosongkan jika tiada):', auc.highest_bidder || '');
-      if (newBidder === null) return;
-      const newBidRaw = prompt('Masukkan nilai bid semasa (RM):', auc.current_bid || auc.start_price || 0);
-      if (newBidRaw === null) return;
-      const bidNum = parseFloat(newBidRaw);
-      if (isNaN(bidNum) || bidNum < 0) {
-        alert('Nilai bid tidak sah.');
-        return;
-      }
-
-      const { data, error } = await supabaseClient
-        .from('auction_items')
-        .update({
-          highest_bidder: newBidder.trim(),
-          current_bid: bidNum
-        })
-        .eq('id', auc.id)
-        .select()
-        .single();
-
-      if (error) {
-        alert('Gagal kemas kini bid: ' + error.message);
-        return;
-      }
-      auctionItems[aucIdx] = data;
-      renderAuctionItems();
-      renderDetailModal();
-    }
-
-    async function toggleAuctionStatus(aucIdx) {
-      if (!isAdmin || !supabaseClient) return;
-      const auc = auctionItems[aucIdx];
-      const nextStatus = auc.status === 'CLOSED' ? 'OPEN' : 'CLOSED';
-
-      const { data, error } = await supabaseClient
-        .from('auction_items')
-        .update({ status: nextStatus })
-        .eq('id', auc.id)
-        .select()
-        .single();
-
-      if (error) {
-        alert('Gagal tukar status lelongan: ' + error.message);
-        return;
-      }
-      auctionItems[aucIdx] = data;
-      renderAuctionItems();
-      renderDetailModal();
-      if (nextStatus === 'CLOSED' && data.highest_bidder) {
-        window.open(getWhatsAppWinnerUrl(data), '_blank', 'noopener,noreferrer');
-      }
-    }
-
-    function uploadImageForAuction(aucIdx) {
-      if (!isAdmin || !supabaseClient) return;
-      pendingEditAuctionIdx = aucIdx;
-      editAuctionImageInput.value = '';
-      editAuctionImageInput.click();
-    }
-
-    editAuctionImageInput.addEventListener('change', async (e) => {
-      const files = e.target.files;
-      const aucIdx = pendingEditAuctionIdx;
-      pendingEditAuctionIdx = null;
-      if (!files || !files.length || aucIdx === null || !isAdmin || !supabaseClient) return;
-
-      const auc = auctionItems[aucIdx];
-      try {
-        const urls = await resolveImagesInput(files, '');
-        const { data, error } = await supabaseClient
-          .from('auction_items')
-          .update({ image_url: serializeImages(urls) })
-          .eq('id', auc.id)
-          .select()
-          .single();
-
-        if (error) {
-          alert('Gagal simpan gambar lelongan: ' + error.message);
-          return;
-        }
-        auctionItems[aucIdx] = data;
-        renderAuctionItems();
-        renderDetailModal();
-        alert(`Gambar lelongan (${urls.length}) berjaya di-upload!`);
-      } catch (err) {
-        alert(err.message);
-      }
-    });
-
-    async function deleteAuctionItem(aucIdx) {
-      if (!isAdmin || !supabaseClient) return;
-      const auc = auctionItems[aucIdx];
-      if (!confirm(`Padam item lelongan "${auc.title}"?`)) return;
-
-      const { error } = await supabaseClient
-        .from('auction_items')
-        .delete()
-        .eq('id', auc.id);
-
-      if (error) {
-        alert('Gagal padam item lelongan: ' + error.message);
-        return;
-      }
-      auctionItems.splice(aucIdx, 1);
-      populateOrderItemDropdown();
-      renderAuctionItems();
-      closeDetailModal();
-    }
-
-    document.getElementById('auctionForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!isAdmin || !supabaseClient) return;
-
-      const title = document.getElementById('aucTitle').value.trim();
-      const category = normalizeCategory(document.getElementById('aucCategory').value);
-      const startPrice = parseFloat(document.getElementById('aucStartPrice').value);
-      const bidIncrement = parseFloat(document.getElementById('aucIncrement').value);
-      const endsAtVal = document.getElementById('aucEndsAt').value;
-      const conditionNote = document.getElementById('aucCondition').value.trim();
-      const typedUrl = document.getElementById('aucImage').value.trim();
-      const fileInput = document.getElementById('aucImageFile');
-
-      if (!title || isNaN(startPrice) || startPrice < 0) return;
-
-      submitAuctionBtn.disabled = true;
-      submitAuctionBtn.textContent = 'Sedang menyimpan...';
-
-      try {
-        const imageList = await resolveImagesInput(fileInput.files, typedUrl);
-        const safeStart = isNaN(startPrice) ? 0 : startPrice;
-        const safeInc = isNaN(bidIncrement) || bidIncrement < 1 ? 5 : bidIncrement;
-        const endsIso = endsAtVal ? new Date(endsAtVal).toISOString() : null;
-
-        const newAuc = {
-          id: 'auc-' + Date.now(),
-          title,
-          category,
-          condition_note: conditionNote,
-          image_url: serializeImages(imageList),
-          start_price: safeStart,
-          current_bid: safeStart,
-          highest_bidder: '',
-          winner_phone: '',
-          winner_address: '',
-          bid_increment: safeInc,
-          ends_at: endsIso,
-          status: 'OPEN'
-        };
-
-        const { data, error } = await supabaseClient
-          .from('auction_items')
-          .insert([newAuc])
-          .select()
-          .single();
-
-        if (error) {
-          alert('Gagal tambah item lelongan: ' + error.message);
-          return;
-        }
-        auctionItems.unshift(data);
-        e.target.reset();
-        document.getElementById('aucIncrement').value = '5.00';
-        populateOrderItemDropdown();
-        renderAuctionItems();
-        setMainSection('AUCTION');
-      } catch (err) {
-        alert(err.message);
-      } finally {
-        submitAuctionBtn.disabled = false;
-        submitAuctionBtn.textContent = '+ Buka Item Lelong Baharu';
-      }
-    });
-
-    async function loadBuyerOrders() {
-      if (!isAdmin) return;
-      if (!supabaseClient && !initSupabase()) return;
-
-      const { data, error } = await supabaseClient
-        .from('buyer_orders')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        ordersTableContainer.innerHTML = `<div class="msg-error" style="margin:10px;">Gagal memuatkan rekod pembeli: ${escapeHtml(error.message)}</div>`;
-        return;
-      }
-      buyerOrders = Array.isArray(data) ? data : [];
-      renderBuyerOrders();
-    }
-
-    function renderBuyerOrders() {
-      if (!isAdmin) return;
-
-      const totalCount = buyerOrders.length;
-      const unpaidCount = buyerOrders.filter(o => o.payment_status === 'Belum Bayar').length;
-      const unshippedCount = buyerOrders.filter(o => o.shipping_status === 'Belum Pos').length;
-      ordersSummary.textContent = `${totalCount} Rekod • ${unpaidCount} Belum Bayar • ${unshippedCount} Belum Pos`;
-
-      const filtered = buyerOrders.filter(o => {
-        if (activeOrderFilter === 'UNPAID') return o.payment_status === 'Belum Bayar';
-        if (activeOrderFilter === 'UNSHIPPED') return o.shipping_status === 'Belum Pos';
-        if (activeOrderFilter === 'SHIPPED') return o.shipping_status === 'Sudah Pos' || o.shipping_status === 'COD / Selesai';
-        return true;
-      });
-
-      if (!filtered.length) {
-        ordersTableContainer.innerHTML = `<p class="sub" style="padding:12px; margin:0;">Tiada rekod pembeli untuk penapis ini.</p>`;
-        return;
-      }
-
-      const rowsHtml = filtered.map(order => {
-        const payClass = order.payment_status === 'Full Paid' ? 'tag-paid' : 'tag-unpaid';
-        const shipClass = (order.shipping_status === 'Sudah Pos' || order.shipping_status === 'COD / Selesai')
-          ? 'tag-shipped'
-          : 'tag-unshipped';
-        const cat = normalizeCategory(order.category);
-
-        return `
-          <tr>
-            <td>
-              <strong>${escapeHtml(order.buyer_name)}</strong><br/>
-              <span style="color:#4b5563;">${escapeHtml(order.phone || '-')}</span>
-            </td>
-            <td>
-              <strong>${escapeHtml(order.item_name)}</strong> (${Number(order.qty || 1)} pcs)<br/>
-              <span class="${getCategoryBadgeClass(cat)}" style="margin-top:4px; display:inline-block;">${escapeHtml(formatCategoryDisplay(cat))}</span>
-            </td>
-            <td style="max-width:210px; white-space:pre-line; color:#374151;">${escapeHtml(order.address || '-')}</td>
-            <td>
-              <span class="${payClass}">${escapeHtml(order.payment_status || 'Belum Bayar')}</span><br/>
-              <select style="margin-top:6px; padding:4px 6px; font-size:0.75rem;" onchange="updateOrderStatus('${escapeAttr(order.id)}', 'payment_status', this.value)">
-                <option value="Belum Bayar" ${order.payment_status === 'Belum Bayar' ? 'selected' : ''}>Belum Bayar</option>
-                <option value="Deposit" ${order.payment_status === 'Deposit' ? 'selected' : ''}>Deposit</option>
-                <option value="Full Paid" ${order.payment_status === 'Full Paid' ? 'selected' : ''}>Full Paid</option>
-              </select>
-            </td>
-            <td>
-              <span class="${shipClass}">${escapeHtml(order.shipping_status || 'Belum Pos')}</span><br/>
-              <select style="margin-top:6px; padding:4px 6px; font-size:0.75rem;" onchange="updateOrderStatus('${escapeAttr(order.id)}', 'shipping_status', this.value)">
-                <option value="Belum Pos" ${order.shipping_status === 'Belum Pos' ? 'selected' : ''}>Belum Pos</option>
-                <option value="Sudah Pos" ${order.shipping_status === 'Sudah Pos' ? 'selected' : ''}>Sudah Pos</option>
-                <option value="COD / Selesai" ${order.shipping_status === 'COD / Selesai' ? 'selected' : ''}>COD / Selesai</option>
-              </select>
-            </td>
-            <td>
-              <button type="button" class="btn-del" onclick="deleteBuyerOrder('${escapeAttr(order.id)}')">Padam</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      ordersTableContainer.innerHTML = `
-        <table class="orders-table">
-          <thead>
-            <tr>
-              <th>Pembeli &amp; Tel</th>
-              <th>Item</th>
-              <th>Alamat</th>
-              <th>Payment</th>
-              <th>Status Pos</th>
-              <th>Tindakan</th>
-            </tr>
-          </thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
-      `;
-    }
-
-    async function updateOrderStatus(orderId, field, value) {
-      if (!isAdmin || !supabaseClient) return;
-      const { data, error } = await supabaseClient
-        .from('buyer_orders')
-        .update({ [field]: value })
-        .eq('id', orderId)
-        .select()
-        .single();
-
-      if (error) {
-        alert('Gagal kemas kini status: ' + error.message);
-        return;
-      }
-      const idx = buyerOrders.findIndex(o => o.id === orderId);
-      if (idx !== -1) buyerOrders[idx] = data;
-      renderBuyerOrders();
-    }
-
-    async function deleteBuyerOrder(orderId) {
-      if (!isAdmin || !supabaseClient) return;
-      if (!confirm('Padam rekod pembeli ini?')) return;
-
-      const { error } = await supabaseClient
-        .from('buyer_orders')
-        .delete()
-        .eq('id', orderId);
-
-      if (error) {
-        alert('Gagal padam rekod pembeli: ' + error.message);
-        return;
-      }
-      buyerOrders = buyerOrders.filter(o => o.id !== orderId);
-      renderBuyerOrders();
-    }
-
-    document.getElementById('buyerOrderForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!isAdmin || !supabaseClient) return;
-
-      const selectedOpt = orderItemSelect.options[orderItemSelect.selectedIndex];
-      const itemId = orderItemSelect.value || null;
-      const itemName = selectedOpt ? (selectedOpt.dataset.name || selectedOpt.textContent) : 'Item';
-      const category = selectedOpt ? normalizeCategory(selectedOpt.dataset.cat) : 'Pre-Order';
-      const buyerName = document.getElementById('orderBuyerName').value.trim();
-      const phone = document.getElementById('orderBuyerPhone').value.trim();
-      const qty = parseInt(document.getElementById('orderBuyerQty').value, 10);
-      const paymentStatus = document.getElementById('orderPaymentStatus').value;
-      const shippingStatus = document.getElementById('orderShippingStatus').value;
-      const address = document.getElementById('orderBuyerAddress').value.trim();
-
-      if (!buyerName || isNaN(qty) || qty < 1) return;
-
-      submitOrderBtn.disabled = true;
-      submitOrderBtn.textContent = 'Sedang menyimpan...';
-
-      try {
-        const newOrder = {
-          id: 'order-' + Date.now(),
-          item_id: itemId,
-          item_name: itemName,
-          category,
-          buyer_name: buyerName,
-          phone,
-          address,
-          qty,
-          payment_status: paymentStatus,
-          shipping_status: shippingStatus
-        };
-
-        const { data, error } = await supabaseClient
-          .from('buyer_orders')
-          .insert([newOrder])
-          .select()
-          .single();
-
-        if (error) {
-          alert('Gagal simpan rekod pembeli: ' + error.message);
-          return;
-        }
-        buyerOrders.unshift(data);
-        e.target.reset();
-        document.getElementById('orderBuyerQty').value = '1';
-        renderBuyerOrders();
-      } finally {
-        submitOrderBtn.disabled = false;
-        submitOrderBtn.textContent = '+ Simpan Rekod Detail Pembeli';
-      }
-    });
-
-    function getBoughtQty(item) {
-      return (item.buyers || []).reduce((sum, b) => sum + (Number(b.qty) || 0), 0);
-    }
-
-    function formatPrice(val) {
-      const num = Number(val);
-      if (isNaN(num) || num <= 0) return 'Harga Belum Ditetapkan';
-      return 'RM ' + num.toFixed(2);
-    }
-
-    function isRecentItem(createdAt) {
-      if (!createdAt) return false;
-      const ageMs = Date.now() - new Date(createdAt).getTime();
-      return ageMs >= 0 && ageMs <= 3 * 24 * 60 * 60 * 1000;
-    }
-
-    function getWhatsAppOrderUrl(item, available) {
-      const cleanPhone = WHATSAPP_NUMBER.replace(/\D/g, '');
-      const catLabel = formatCategoryDisplay(item.category);
-      const priceText = formatPrice(item.price);
-      const noteLine = item.note ? `\n• Catatan: ${item.note}` : '';
-      const message =
-        `Hi PNK VaultTCG, saya berminat nak order item (${catLabel}) ini:\n` +
-        `• Kategori: ${catLabel}\n` +
-        `• Item: ${item.name}\n` +
-        `• Harga: ${priceText}\n` +
-        `• Baki slot/stok available: ${available} pcs` +
-        noteLine;
-      return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
-    }
-
-    function copyPromoText(itemId) {
-      const item = items.find(x => x.id === itemId);
-      if (!item) return;
-      const catLabel = formatCategoryDisplay(item.category);
-      const bought = getBoughtQty(item);
-      const total = Math.max(1, Number(item.total) || 1);
-      const available = Math.max(0, total - bought);
-      const text =
-        `PNK VaultTCG — ${catLabel.toUpperCase()}!\n` +
-        `• Kategori: ${catLabel}\n` +
-        `• Item: ${item.name}\n` +
-        `• Harga: ${formatPrice(item.price)}\n` +
-        `• Available: ${available} / ${total} pcs` +
-        (item.note ? `\n• Catatan: ${item.note}` : '') +
-        `\n• Semak & order di: ${window.location.href}`;
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => alert('Teks pengumuman disalin!'));
-      } else {
-        prompt('Salin teks pengumuman di bawah:', text);
-      }
-    }
-
-    function renderItems() {
-      const filtered = items.filter(it => {
-        const norm = normalizeCategory(it.category);
+    function renderCatalog() {
+      const filtered = items.filter(item => {
+        const cat = item.category || 'Pre-Order';
         if (activeCategory === 'ALL') return true;
         if (activeCategory === 'Single Card') {
-          if (!isSingleCardCategory(norm)) return false;
-          if (activeSingleSub === 'ALL') return true;
-          return getSingleSubCategory(norm) === activeSingleSub;
+          if (!cat.startsWith('Single Card')) return false;
+          return activeSingleSub === 'ALL' || cat.toLowerCase().includes(activeSingleSub.toLowerCase());
         }
-        return norm === activeCategory;
+        return cat === activeCategory;
       });
 
       if (!filtered.length) {
-        const emptyLabel = activeCategory === 'Single Card' && activeSingleSub !== 'ALL'
-          ? `Single Card (${activeSingleSub})`
-          : activeCategory;
-        listContainer.innerHTML = `<div class="card"><p class="sub" style="margin:0;">Tiada item dalam kategori "${escapeHtml(emptyLabel)}" buat masa ini.</p></div>`;
+        listContainer.innerHTML = '<div class="card"><p class="sub" style="margin:0;">Tiada item dalam kategori ini.</p></div>';
         return;
       }
 
-      listContainer.innerHTML = `<div class="grid-list">` + filtered.map((item) => {
-        const bought = getBoughtQty(item);
-        const total = Math.max(1, Number(item.total) || 1);
-        const available = Math.max(0, total - bought);
-        const isSoldOut = available === 0;
-        const imgs = parseImages(item.image_url);
-
+      listContainer.innerHTML = `<div class="grid-list">${filtered.map((item, idx) => {
+        const imgs = parseImages(item.images || item.image_url);
+        const total = Number(item.total_slot ?? 1);
+        const booked = Number(item.booked_slot ?? 0);
+        const available = Math.max(total - booked, 0);
+        const soldOut = available <= 0;
+        const price = Number(item.price || 0).toFixed(2);
+        const waText = encodeURIComponent(`Hi PNK VaultTCG, saya nak tempah: ${item.name} (RM${price})`);
         return `
-          <div class="item-card ${isSoldOut ? 'sold-out' : ''}" onclick="openDetailModal('item', '${escapeAttr(item.id)}')">
-            ${buildSliderHtml('grid-item-' + item.id, imgs, item.name)}
+          <div class="item-card ${soldOut ? 'sold-out' : ''}" onclick="openItemModal(${idx})">
+            ${buildSliderHtml(imgs, item.name)}
+            <div class="badge-row">
+              <span class="cat-badge ${item.category === 'Ready Stock' ? 'ready' : ''}">${escapeHtml(item.category || 'Pre-Order')}</span>
+              <span class="badge">${soldOut ? 'Habis' : `${available}/${total} Slot`}</span>
+            </div>
             <div class="compact-meta">
               <div class="item-title">${escapeHtml(item.name)}</div>
-              <div class="item-price">${escapeHtml(formatPrice(item.price))}</div>
+              <div class="item-price">RM ${price}</div>
+            </div>
+            <a class="btn-order ${soldOut ? 'disabled' : ''}" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+              ${soldOut ? 'Stok Habis' : 'Tempah WhatsApp'}
+            </a>
+          </div>
+        `;
+      }).join('')}</div>`;
+    }
+
+    function renderAuctions() {
+      if (!auctionItems.length) {
+        auctionContainer.innerHTML = '<div class="card"><p class="sub" style="margin:0;">Tiada item lelongan aktif buat masa ini.</p></div>';
+        return;
+      }
+      auctionContainer.innerHTML = `<div class="grid-list">${auctionItems.map((auc, idx) => {
+        const imgs = parseImages(auc.images || auc.image_url);
+        const isClosed = auc.status === 'CLOSED';
+        const currentBid = Number(auc.current_bid ?? auc.start_price ?? 0).toFixed(2);
+        const leaderName = auc.highest_bidder ? escapeHtml(auc.highest_bidder) : 'Belum ada pembida';
+        return `
+          <div class="item-card ${isClosed ? 'auction-closed' : 'auction-open'}" onclick="openAuctionModal(${idx})">
+            ${buildSliderHtml(imgs, auc.title)}
+            <div class="badge-row">
+              <span class="cat-badge">${escapeHtml(auc.category || 'Lelong')}</span>
+              <span class="badge ${isClosed ? 'auction-end' : 'auction-live'}">${isClosed ? 'Tamat' : 'Live Bid'}</span>
+            </div>
+            <div class="compact-meta">
+              <div class="item-title">${escapeHtml(auc.title)}</div>
+              <div class="item-price">Bid Semasa: RM ${currentBid}</div>
+              <div class="item-note" style="margin:2px 0 0;">Tertinggi: <strong>${leaderName}</strong></div>
             </div>
           </div>
         `;
-      }).join('') + `</div>`;
+      }).join('')}</div>`;
     }
 
-    function uploadImageForItem(itemIdx) {
-      if (!isAdmin || !supabaseClient) return;
-      pendingEditImageIdx = itemIdx;
-      editImageFileInput.value = '';
-      editImageFileInput.click();
+    function openItemModal(idx) {
+      const item = items[idx];
+      if (!item) return;
+      activeModalTarget = { type: 'ITEM', idx };
+      const imgs = parseImages(item.images || item.image_url);
+      detailModalBox.innerHTML = `
+        <div class="modal-head">
+          <h3 class="modal-title">${escapeHtml(item.name)}</h3>
+          <button type="button" class="btn-close-modal" onclick="closeModal()">✕</button>
+        </div>
+        ${buildSliderHtml(imgs, item.name, false)}
+        <p class="sub">Kategori: <strong>${escapeHtml(item.category || '-')}</strong> · Harga: <strong>RM ${Number(item.price || 0).toFixed(2)}</strong></p>
+        ${item.note ? `<p class="item-note">${escapeHtml(item.note)}</p>` : ''}
+        ${isAdmin ? `<div class="actions">
+          <button type="button" class="btn-slot" onclick="cycleItemCategory(${idx})">Tukar Kategori</button>
+          <button type="button" class="btn-del" onclick="deleteItem(${idx})">Padam</button>
+        </div>` : ''}
+      `;
+      detailModal.classList.add('open');
     }
 
-    editImageFileInput.addEventListener('change', async (e) => {
-      const files = e.target.files;
-      const itemIdx = pendingEditImageIdx;
-      pendingEditImageIdx = null;
-      if (!files || !files.length || itemIdx === null || !isAdmin || !supabaseClient) return;
+    function openAuctionModal(idx, statusMessage = '') {
+      const auc = auctionItems[idx];
+      if (!auc) return;
+      activeModalTarget = { type: 'AUCTION', idx };
+      const bidder = getRegisteredBidder();
+      const imgs = parseImages(auc.images || auc.image_url);
+      const currentVal = Number(auc.current_bid ?? auc.start_price ?? 0);
+      const minNext = (currentVal + Number(auc.bid_increment ?? 5)).toFixed(2);
+      const leaderText = auc.highest_bidder ? `👑 ${escapeHtml(auc.highest_bidder)}` : 'Belum ada pembida';
 
-      const item = items[itemIdx];
-      try {
-        const urls = await resolveImagesInput(files, '');
-        const { data, error } = await supabaseClient
-          .from('preorder_items')
-          .update({ image_url: serializeImages(urls) })
-          .eq('id', item.id)
-          .select()
-          .single();
+      detailModalBox.innerHTML = `
+        <div class="modal-head">
+          <h3 class="modal-title">${escapeHtml(auc.title)}</h3>
+          <button type="button" class="btn-close-modal" onclick="closeModal()">✕</button>
+        </div>
+        ${buildSliderHtml(imgs, auc.title, false)}
+        <div class="stats-2">
+          <div>
+            <div class="stat-num">RM ${currentVal.toFixed(2)}</div>
+            <div class="stat-label">Latest Price Bid</div>
+          </div>
+          <div>
+            <div class="stat-num" style="font-size:0.86rem; word-break:break-word;">${leaderText}</div>
+            <div class="stat-label">Bid Tertinggi Semasa</div>
+          </div>
+        </div>
+        <div class="item-note" style="text-align:center;">Bid seterusnya minimum: <strong>RM ${minNext}</strong></div>
+        ${statusMessage ? `<div class="reg-profile-box" style="justify-content:center; text-align:center; font-weight:700;">${escapeHtml(statusMessage)}</div>` : ''}
+        ${!bidder || editingBidderProfile ? `
+          <div class="reg-banner">Daftar nama &amp; WhatsApp pembida dahulu sebelum membida (anti-scam).</div>
+          <form class="reg-form" onsubmit="handleBidderRegister(event)">
+            <input id="regName" type="text" placeholder="Nama penuh" value="${escapeHtml(bidder?.name || '')}" required />
+            <input id="regPhone" type="tel" placeholder="No. WhatsApp (cth: 0123456789)" value="${escapeHtml(bidder?.phone || '')}" required />
+            <button type="submit" class="btn-reg">Simpan Pendaftaran Pembida</button>
+          </form>
+        ` : `
+          <div class="reg-profile-box">
+            <span>Pembida: <strong>${escapeHtml(bidder.name)}</strong> (${escapeHtml(bidder.phone)})</span>
+            <button type="button" class="btn-link-sm" onclick="editingBidderProfile=true; openAuctionModal(${idx});">Ubah</button>
+          </div>
+          <form class="bid-form" onsubmit="handlePlaceBid(event, ${idx})">
+            <input id="bidAmount" type="number" step="0.01" min="${minNext}" value="${minNext}" required />
+            <button type="submit" class="btn-bid" ${auc.status === 'CLOSED' ? 'disabled' : ''}>Hantar Bid</button>
+          </form>
+        `}
+      `;
+      detailModal.classList.add('open');
+    }
 
-        if (error) {
-          alert('Gagal simpan link gambar ke database: ' + error.message);
-          return;
-        }
-        items[itemIdx] = data;
-        renderItems();
-        renderDetailModal();
-        alert(`Gambar (${urls.length}) berjaya di-upload!`);
-      } catch (err) {
-        alert(err.message);
+    function closeModal() {
+      detailModal.classList.remove('open');
+      activeModalTarget = null;
+      editingBidderProfile = false;
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target === detailModal) closeModal();
+    }
+
+    function handleBidderRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      if (!name || !phone) return;
+      saveRegisteredBidder({ name, phone });
+      editingBidderProfile = false;
+      if (activeModalTarget?.type === 'AUCTION') openAuctionModal(activeModalTarget.idx);
+    }
+
+    async function handlePlaceBid(e, idx) {
+      e.preventDefault();
+      const auc = auctionItems[idx];
+      const bidder = getRegisteredBidder();
+      const amount = Number(document.getElementById('bidAmount').value);
+      const increment = Number(auc.bid_increment ?? 5);
+
+      if (!bidder) return alert('Sila daftar pembida dahulu.');
+      if (!supabaseClient) return alert('Sambungan Supabase belum sedia.');
+
+      const { data: latest, error: readErr } = await supabaseClient
+        .from('auctions')
+        .select('current_bid, start_price, highest_bidder, highest_phone, status')
+        .eq('id', auc.id)
+        .single();
+      if (readErr) return alert(readErr.message);
+      if (latest.status === 'CLOSED') {
+        auc.status = 'CLOSED';
+        renderAuctions();
+        return openAuctionModal(idx, 'Lelongan sudah tamat.');
       }
+
+      const basePrice = Number(latest.current_bid ?? latest.start_price ?? 0);
+      if (amount < basePrice + increment) {
+        Object.assign(auc, latest);
+        renderAuctions();
+        return openAuctionModal(idx, `Bid minimum RM ${(basePrice + increment).toFixed(2)}`);
+      }
+
+      const { error: insErr } = await supabaseClient.from('auction_bids').insert({
+        auction_id: auc.id,
+        bidder_name: bidder.name,
+        bidder_phone: bidder.phone,
+        amount
+      });
+      if (insErr) return alert(insErr.message);
+
+      const { data: updated, error: updErr } = await supabaseClient
+        .from('auctions')
+        .update({
+          current_bid: amount,
+          highest_bidder: bidder.name,
+          highest_phone: bidder.phone
+        })
+        .eq('id', auc.id)
+        .select('current_bid, highest_bidder, highest_phone')
+        .single();
+      if (updErr) return alert(updErr.message);
+
+      Object.assign(auc, updated);
+      renderAuctions();
+      openAuctionModal(idx, `Latest bid: RM ${Number(updated.current_bid).toFixed(2)} (${updated.highest_bidder})`);
+      if (isAdmin) loadAdminRecords();
+    }
+
+    async function cycleItemCategory(idx) {
+      const item = items[idx];
+      const nextCat = CATEGORY_CYCLE[(CATEGORY_CYCLE.indexOf(item.category) + 1) % CATEGORY_CYCLE.length];
+      if (supabaseClient && item.id) {
+        await supabaseClient.from('items').update({ category: nextCat }).eq('id', item.id);
+      }
+      item.category = nextCat;
+      renderCatalog();
+      openItemModal(idx);
+    }
+
+    async function deleteItem(idx) {
+      const item = items[idx];
+      if (!confirm(`Padam "${item.name}"?`)) return;
+      if (supabaseClient && item.id) {
+        await supabaseClient.from('items').delete().eq('id', item.id);
+      }
+      items.splice(idx, 1);
+      closeModal();
+      renderCatalog();
+    }
+
+    async function uploadImagesToStorage(files, folder) {
+      if (!supabaseClient || !files?.length) return [];
+      const urls = [];
+      for (const file of Array.from(files).slice(0, MAX_IMAGES)) {
+        const safeName = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+        const { error } = await supabaseClient.storage.from(STORAGE_BUCKET).upload(safeName, file, { upsert: false });
+        if (error) throw error;
+        const { data } = supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(safeName);
+        if (data?.publicUrl) urls.push(data.publicUrl);
+      }
+      return urls;
+    }
+
+    document.getElementById('preorderForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!supabaseClient) return;
+      const files = document.getElementById('itemImageFile').files;
+      const uploaded = files.length ? await uploadImagesToStorage(files, 'items') : [];
+      const images = uploaded.length ? uploaded : parseImages(document.getElementById('itemImage').value);
+      const payload = {
+        category: document.getElementById('itemCategory').value,
+        name: document.getElementById('itemName').value.trim(),
+        total_slot: Number(document.getElementById('totalSlot').value || 1),
+        booked_slot: 0,
+        price: Number(document.getElementById('itemPrice').value || 0),
+        note: document.getElementById('slotNote').value.trim(),
+        images
+      };
+      const { data, error } = await supabaseClient.from('items').insert(payload).select().single();
+      if (error) return alert(error.message);
+      items.unshift(data);
+      e.target.reset();
+      renderCatalog();
     });
 
-    async function editImageUrl(itemIdx) {
-      if (!isAdmin || !supabaseClient) return;
-      const item = items[itemIdx];
-      const existingList = parseImages(item.image_url);
-      const input = prompt(`Masukkan sehingga 4 link URL gambar (pisahkan dengan koma) untuk "${item.name}":`, existingList.join(', '));
-      if (input === null) return;
-      const cleanSerialized = serializeImages(parseImages(input));
-
-      const { data, error } = await supabaseClient
-        .from('preorder_items')
-        .update({ image_url: cleanSerialized })
-        .eq('id', item.id)
-        .select()
-        .single();
-
-      if (error) {
-        alert('Gagal kemas kini gambar: ' + error.message);
-        return;
-      }
-      items[itemIdx] = data;
-      renderItems();
-      renderDetailModal();
-    }
-
-    async function toggleCategory(itemIdx) {
-      if (!isAdmin || !supabaseClient) return;
-      const item = items[itemIdx];
-      const currCat = normalizeCategory(item.category);
-      const currIndex = CATEGORY_CYCLE.indexOf(currCat);
-      const nextCat = CATEGORY_CYCLE[(currIndex + 1) % CATEGORY_CYCLE.length];
-
-      const { data, error } = await supabaseClient
-        .from('preorder_items')
-        .update({ category: nextCat })
-        .eq('id', item.id)
-        .select()
-        .single();
-
-      if (error) {
-        alert('Gagal tukar kategori: ' + error.message);
-        return;
-      }
-      items[itemIdx] = data;
-      if (isAdmin) populateOrderItemDropdown();
-      renderItems();
-      renderDetailModal();
-    }
-
-    async function editPrice(itemIdx) {
-      if (!isAdmin || !supabaseClient) return;
-      const item = items[itemIdx];
-      const input = prompt(`Masukkan harga baharu (RM) untuk "${item.name}":`, item.price || 0);
-      if (input === null) return;
-      const num = parseFloat(input);
-      if (isNaN(num) || num < 0) {
-        alert('Harga tidak sah.');
-        return;
-      }
-
-      const { data, error } = await supabaseClient
-        .from('preorder_items')
-        .update({ price: num })
-        .eq('id', item.id)
-        .select()
-        .single();
-
-      if (error) {
-        alert('Gagal kemas kini harga: ' + error.message);
-        return;
-      }
-      items[itemIdx] = data;
-      renderItems();
-      renderDetailModal();
-    }
-
-    async function addBuyer(e, itemIdx) {
+    document.getElementById('auctionForm').addEventListener('submit', async e => {
       e.preventDefault();
-      if (!isAdmin || !supabaseClient) return;
-      const item = items[itemIdx];
-      const nameInput = document.getElementById(`buyerName-${itemIdx}`);
-      const qtyInput = document.getElementById(`buyerQty-${itemIdx}`);
-      const name = nameInput.value.trim();
-      const qty = parseInt(qtyInput.value, 10);
-      if (!name || isNaN(qty) || qty < 1) return;
-
-      const updatedBuyers = [...(item.buyers || []), { name, qty }];
-      const { data, error } = await supabaseClient
-        .from('preorder_items')
-        .update({ buyers: updatedBuyers })
-        .eq('id', item.id)
-        .select()
-        .single();
-
-      if (error) {
-        alert('Gagal simpan pembeli: ' + error.message);
-        return;
-      }
-      items[itemIdx] = data;
-      renderItems();
-      renderDetailModal();
-    }
-
-    async function removeBuyer(itemIdx, buyerIdx) {
-      if (!isAdmin || !supabaseClient) return;
-      const item = items[itemIdx];
-      const updatedBuyers = (item.buyers || []).filter((_, idx) => idx !== buyerIdx);
-      const { data, error } = await supabaseClient
-        .from('preorder_items')
-        .update({ buyers: updatedBuyers })
-        .eq('id', item.id)
-        .select()
-        .single();
-
-      if (error) {
-        alert('Gagal buang pembeli: ' + error.message);
-        return;
-      }
-      items[itemIdx] = data;
-      renderItems();
-      renderDetailModal();
-    }
-
-    async function changeTotal(itemIdx, delta) {
-      if (!isAdmin || !supabaseClient) return;
-      const item = items[itemIdx];
-      const bought = getBoughtQty(item);
-      const nextTotal = Number(item.total) + delta;
-      if (nextTotal < Math.max(1, bought)) return;
-
-      const { data, error } = await supabaseClient
-        .from('preorder_items')
-        .update({ total: nextTotal })
-        .eq('id', item.id)
-        .select()
-        .single();
-
-      if (error) {
-        alert('Gagal ubah slot: ' + error.message);
-        return;
-      }
-      items[itemIdx] = data;
-      renderItems();
-      renderDetailModal();
-    }
-
-    async function deleteItem(itemIdx) {
-      if (!isAdmin || !supabaseClient) return;
-      const item = items[itemIdx];
-      if (!confirm(`Padam item "${item.name}"?`)) return;
-
-      const { error } = await supabaseClient
-        .from('preorder_items')
-        .delete()
-        .eq('id', item.id);
-
-      if (error) {
-        alert('Gagal padam item: ' + error.message);
-        return;
-      }
-      items.splice(itemIdx, 1);
-      if (isAdmin) populateOrderItemDropdown();
-      renderItems();
-      closeDetailModal();
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/`/g, '&#96;');
-    }
-
-    document.getElementById('preorderForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!isAdmin || !supabaseClient) return;
-
-      const category = normalizeCategory(document.getElementById('itemCategory').value);
-      const name = document.getElementById('itemName').value.trim();
-      const total = parseInt(document.getElementById('totalSlot').value, 10);
-      const price = parseFloat(document.getElementById('itemPrice').value);
-      const note = document.getElementById('slotNote').value.trim();
-      const typedUrl = document.getElementById('itemImage').value.trim();
-      const fileInput = document.getElementById('itemImageFile');
-
-      if (!name || isNaN(total) || total < 1) return;
-
-      submitItemBtn.disabled = true;
-      submitItemBtn.textContent = 'Sedang menyimpan...';
-
-      try {
-        const imageList = await resolveImagesInput(fileInput.files, typedUrl);
-
-        const newItem = {
-          id: 'item-' + Date.now(),
-          category,
-          name,
-          total,
-          price: isNaN(price) || price < 0 ? 0 : price,
-          note,
-          image_url: serializeImages(imageList),
-          buyers: []
-        };
-
-        const { data, error } = await supabaseClient
-          .from('preorder_items')
-          .insert([newItem])
-          .select()
-          .single();
-
-        if (error) {
-          alert('Gagal tambah item: ' + error.message);
-          return;
-        }
-        items.unshift(data);
-        e.target.reset();
-        if (isAdmin) populateOrderItemDropdown();
-        renderItems();
-      } catch (err) {
-        alert(err.message);
-      } finally {
-        submitItemBtn.disabled = false;
-        submitItemBtn.textContent = '+ Tambah Item Baharu';
-      }
+      if (!supabaseClient) return;
+      const files = document.getElementById('aucImageFile').files;
+      const uploaded = files.length ? await uploadImagesToStorage(files, 'auctions') : [];
+      const images = uploaded.length ? uploaded : parseImages(document.getElementById('aucImage').value);
+      const startPrice = Number(document.getElementById('aucStartPrice').value || 0);
+      const payload = {
+        title: document.getElementById('aucTitle').value.trim(),
+        category: document.getElementById('aucCategory').value,
+        start_price: startPrice,
+        current_bid: startPrice,
+        bid_increment: Number(document.getElementById('aucIncrement').value || 5),
+        ends_at: document.getElementById('aucEndsAt').value || null,
+        condition: document.getElementById('aucCondition').value.trim(),
+        images,
+        status: 'OPEN'
+      };
+      const { data, error } = await supabaseClient.from('auctions').insert(payload).select().single();
+      if (error) return alert(error.message);
+      auctionItems.unshift(data);
+      e.target.reset();
+      renderAuctions();
     });
 
-    updateAdminUI();
-    loadItems();
-    loadAuctionItems();
-    loadAuctionBidders();
-
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-      navigator.serviceWorker.register('./sw.js?v=3');
+    async function loadCatalogAndAuctions() {
+      if (!supabaseClient) return;
+      const [itemRes, aucRes] = await Promise.all([
+        supabaseClient.from('items').select('*').order('created_at', { ascending: false }),
+        supabaseClient.from('auctions').select('*').order('created_at', { ascending: false })
+      ]);
+      if (!itemRes.error && itemRes.data) items = itemRes.data;
+      if (!aucRes.error && aucRes.data) auctionItems = aucRes.data;
+      renderCatalog();
+      renderAuctions();
     }
+
+    async function loadAdminRecords() {
+      if (!supabaseClient || !isAdmin) return;
+      const [bidRes, ordRes] = await Promise.all([
+        supabaseClient.from('auction_bids').select('*').order('created_at', { ascending: false }),
+        supabaseClient.from('buyer_orders').select('*').order('created_at', { ascending: false })
+      ]);
+      if (!bidRes.error && bidRes.data) {
+        auctionBidders = bidRes.data;
+        document.getElementById('biddersSummary').textContent = `${auctionBidders.length} Pembida`;
+        document.getElementById('biddersTableContainer').innerHTML = auctionBidders.length
+          ? `<table class="orders-table"><thead><tr><th>Pembida</th><th>Telefon</th><th>Bid (RM)</th></tr></thead><tbody>${
+              auctionBidders.map(b => `<tr><td>${escapeHtml(b.bidder_name)}</td><td>${escapeHtml(b.bidder_phone)}</td><td>RM ${Number(b.amount || 0).toFixed(2)}</td></tr>`).join('')
+            }</tbody></table>`
+          : '<p class="sub" style="padding:12px;margin:0;">Tiada rekod pembida.</p>';
+      }
+      if (!ordRes.error && ordRes.data) {
+        buyerOrders = ordRes.data;
+        document.getElementById('ordersSummary').textContent = `${buyerOrders.length} Rekod`;
+        renderOrdersTable();
+      }
+    }
+
+    function setOrderFilter(filter) {
+      activeOrderFilter = filter;
+      document.querySelectorAll('.mini-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.ofilter === filter));
+      renderOrdersTable();
+    }
+
+    function renderOrdersTable() {
+      const rows = buyerOrders.filter(o => {
+        if (activeOrderFilter === 'UNPAID') return o.payment_status === 'Belum Bayar';
+        if (activeOrderFilter === 'UNSHIPPED') return o.shipping_status === 'Belum Pos';
+        if (activeOrderFilter === 'SHIPPED') return o.shipping_status === 'Sudah Pos';
+        return true;
+      });
+      document.getElementById('ordersTableContainer').innerHTML = rows.length
+        ? `<table class="orders-table"><thead><tr><th>Pembeli</th><th>Item</th><th>Qty</th><th>Bayaran</th><th>Pos</th></tr></thead><tbody>${
+            rows.map(o => `<tr>
+              <td><strong>${escapeHtml(o.buyer_name)}</strong><br/>${escapeHtml(o.buyer_phone)}</td>
+              <td>${escapeHtml(o.item_name || '')}</td>
+              <td>${Number(o.qty || 1)}</td>
+              <td><span class="${o.payment_status === 'Full Paid' ? 'tag-paid' : 'tag-unpaid'}">${escapeHtml(o.payment_status)}</span></td>
+              <td><span class="${o.shipping_status === 'Sudah Pos' ? 'tag-shipped' : 'tag-unshipped'}">${escapeHtml(o.shipping_status)}</span></td>
+            </tr>`).join('')
+          }</tbody></table>`
+        : '<p class="sub" style="padding:12px;margin:0;">Tiada rekod pembeli untuk tapisan ini.</p>';
+    }
+
+    syncAdminUI();
+    loadCatalogAndAuctions();
+    if (isAdmin) loadAdminRecords();
   </script>
 </body>
 </html>
