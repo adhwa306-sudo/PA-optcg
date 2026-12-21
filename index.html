@@ -401,6 +401,7 @@
     }
     .stock-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
     .stock-row input { width: 92px; padding: 6px 8px; font-size: 0.84rem; }
+    .stock-row input[type="datetime-local"] { width: auto; flex: 1 1 190px; min-width: 170px; }
     .order-filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
     .mini-tab { background: #f3f4f6; color: #374151; padding: 6px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
     .mini-tab.active { background: #111827; color: #ffffff; }
@@ -751,6 +752,21 @@
       return 'Pre-Order';
     }
 
+    function toLocalDatetimeInputValue(isoStr) {
+      if (!isoStr) return '';
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return '';
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function formatLocalDateTime(isoStr) {
+      if (!isoStr) return 'Tiada had masa';
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return 'Tiada had masa';
+      return d.toLocaleString('ms-MY', { dateStyle: 'medium', timeStyle: 'short' });
+    }
+
     function loadStockOverrides() {
       try {
         stockOverrides = JSON.parse(localStorage.getItem(STOCK_OVERRIDE_KEY) || '{}') || {};
@@ -1056,7 +1072,6 @@
         stockOverrides[item.id] = { soldOut: safeRem <= 0 || soldOut, remaining: safeRem };
         saveStockOverrides();
       }
-      // Cuba selaraskan ke Supabase buyers/total jika boleh
       if (supabaseClient && item.id) {
         const bookedNeeded = Math.max(total - safeRem, 0);
         const syncedBuyers = bookedNeeded > 0 ? [{ name: 'Stock Sync', qty: bookedNeeded }] : [];
@@ -1111,6 +1126,7 @@
       const currentVal = Number(auc.current_bid ?? auc.start_price ?? 0);
       const minNext = (currentVal + Number(auc.bid_increment ?? 5)).toFixed(2);
       const leaderText = auc.highest_bidder ? `👑 ${escapeHtml(auc.highest_bidder)}` : 'Belum ada pembida';
+      const endInputVal = toLocalDatetimeInputValue(auc.ends_at);
 
       detailModalBox.innerHTML = `
         <div class="modal-head">
@@ -1130,6 +1146,7 @@
         </div>
         <div class="item-note" style="text-align:center;">
           ${isClosed ? 'Lelongan ini telah tamat.' : `Bid seterusnya minimum: <strong>RM ${minNext}</strong>`}
+          <br/><span>Tutup: <strong>${escapeHtml(formatLocalDateTime(auc.ends_at))}</strong></span>
         </div>
         ${statusMessage ? `<div class="reg-profile-box" style="justify-content:center; text-align:center; font-weight:700;">${escapeHtml(statusMessage)}</div>` : ''}
         ${isClosed ? '' : (!bidder || editingBidderProfile ? `
@@ -1149,8 +1166,72 @@
             <button type="submit" class="btn-bid">Hantar Bid</button>
           </form>
         `)}
+        ${isAdmin ? `
+          <div class="stock-panel">
+            <div style="font-size:0.82rem;font-weight:800;color:#111827;">Kawalan Lelong / Bid (Admin)</div>
+            <div class="stock-row">
+              <input id="aucEditEndsAt" type="datetime-local" value="${escapeHtml(endInputVal)}" />
+              <button type="button" class="btn-slot" onclick="updateAuctionSchedule(${idx})">Simpan Masa Tutup</button>
+              <button type="button" class="btn-warn" onclick="toggleAuctionStatus(${idx})">${auc.status === 'CLOSED' ? 'Buka Semula Bid' : 'Tutup Bid Sekarang'}</button>
+              <button type="button" class="btn-del" onclick="deleteAuction(${idx})">Padam Bid</button>
+            </div>
+          </div>
+        ` : ''}
       `;
       detailModal.classList.add('open');
+    }
+
+    async function updateAuctionSchedule(idx) {
+      const auc = auctionItems[idx];
+      if (!auc || !isAdmin) return;
+      const rawVal = document.getElementById('aucEditEndsAt')?.value || '';
+      const nextEndsAt = rawVal ? new Date(rawVal).toISOString() : null;
+      const nextStatus = nextEndsAt && new Date(nextEndsAt).getTime() > Date.now() ? 'OPEN' : auc.status;
+
+      if (supabaseClient && auc.id) {
+        const { error } = await supabaseClient
+          .from('auctions')
+          .update({ ends_at: nextEndsAt, status: nextStatus })
+          .eq('id', auc.id);
+        if (error) return alert(error.message);
+      }
+      auc.ends_at = nextEndsAt;
+      auc.status = nextStatus;
+      saveCache();
+      renderAuctions();
+      openAuctionModal(idx, nextEndsAt ? `Masa tutup dikemas kini: ${formatLocalDateTime(nextEndsAt)}` : 'Had masa tutup dibuang.');
+    }
+
+    async function toggleAuctionStatus(idx) {
+      const auc = auctionItems[idx];
+      if (!auc || !isAdmin) return;
+      const nextStatus = auc.status === 'CLOSED' ? 'OPEN' : 'CLOSED';
+      const payload = nextStatus === 'OPEN' && auc.ends_at && new Date(auc.ends_at).getTime() <= Date.now()
+        ? { status: 'OPEN', ends_at: null }
+        : { status: nextStatus };
+
+      if (supabaseClient && auc.id) {
+        const { error } = await supabaseClient.from('auctions').update(payload).eq('id', auc.id);
+        if (error) return alert(error.message);
+      }
+      Object.assign(auc, payload);
+      saveCache();
+      renderAuctions();
+      openAuctionModal(idx, nextStatus === 'CLOSED' ? 'Lelongan ditutup.' : 'Lelongan dibuka semula.');
+    }
+
+    async function deleteAuction(idx) {
+      const auc = auctionItems[idx];
+      if (!auc || !isAdmin) return;
+      if (!confirm(`Padam lelongan "${auc.title}"?`)) return;
+      if (supabaseClient && auc.id) {
+        const { error } = await supabaseClient.from('auctions').delete().eq('id', auc.id);
+        if (error) return alert(error.message);
+      }
+      auctionItems.splice(idx, 1);
+      saveCache();
+      closeModal();
+      renderAuctions();
     }
 
     function closeModal() {
