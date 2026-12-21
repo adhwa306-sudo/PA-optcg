@@ -220,10 +220,9 @@
       text-align: center;
       padding: 8px;
     }
-    .winner-overlay {
+    .winner-overlay, .soldout-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(2, 6, 23, 0.35) 0%, rgba(2, 6, 23, 0.88) 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -232,6 +231,25 @@
       padding: 12px;
       z-index: 4;
       pointer-events: none;
+    }
+    .winner-overlay {
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0.35) 0%, rgba(2, 6, 23, 0.88) 100%);
+    }
+    .soldout-overlay {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.25) 0%, rgba(127, 29, 29, 0.82) 100%);
+    }
+    .soldout-stamp {
+      background: #dc2626;
+      color: #ffffff;
+      border: 2px solid #fecaca;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transform: rotate(-8deg);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
     .winner-pill {
       background: #f59e0b;
@@ -372,7 +390,17 @@
     .btn-link-sm { background: transparent; color: #1e40af; padding: 2px 6px; font-size: 0.74rem; text-decoration: underline; }
     .actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .btn-slot { background: #e5e7eb; color: #111827; }
+    .btn-warn { background: #fef3c7; color: #92400e; }
     .btn-del { background: #fee2e2; color: #991b1b; }
+    .stock-panel {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .stock-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+    .stock-row input { width: 92px; padding: 6px 8px; font-size: 0.84rem; }
     .order-filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
     .mini-tab { background: #f3f4f6; color: #374151; padding: 6px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
     .mini-tab.active { background: #111827; color: #ffffff; }
@@ -666,6 +694,7 @@
     const ADMIN_SESSION_KEY = 'pa_optcg_admin_unlocked';
     const CACHE_ITEMS_KEY = 'pnk_vaulttcg_preorder_items_cache';
     const CACHE_AUCTIONS_KEY = 'pnk_vaulttcg_auctions_cache';
+    const STOCK_OVERRIDE_KEY = 'pnk_vaulttcg_stock_overrides';
     const CATEGORY_CYCLE = [
       'Pre-Order',
       'Ready Stock',
@@ -683,6 +712,7 @@
     let auctionItems = [];
     let auctionBidders = [];
     let buyerOrders = [];
+    let stockOverrides = {};
     let activeModalTarget = null;
     let editingBidderProfile = false;
 
@@ -719,6 +749,44 @@
       if (note.includes('ready')) return 'Ready Stock';
       if (note.includes('pre-order') || note.includes('preorder') || note.includes('slot')) return 'Pre-Order';
       return 'Pre-Order';
+    }
+
+    function loadStockOverrides() {
+      try {
+        stockOverrides = JSON.parse(localStorage.getItem(STOCK_OVERRIDE_KEY) || '{}') || {};
+      } catch {
+        stockOverrides = {};
+      }
+    }
+
+    function saveStockOverrides() {
+      try {
+        localStorage.setItem(STOCK_OVERRIDE_KEY, JSON.stringify(stockOverrides));
+      } catch {}
+    }
+
+    function getItemSlotInfo(item) {
+      const total = Math.max(Number(item.total ?? item.total_slot ?? 1), 1);
+      const buyersArr = Array.isArray(item.buyers) ? item.buyers : [];
+      const booked = buyersArr.reduce((sum, b) => sum + Number(b.qty || 1), 0);
+      const ov = item.id ? stockOverrides[item.id] : null;
+      if (ov && typeof ov === 'object') {
+        if (ov.soldOut) return { total, available: 0, soldOut: true };
+        if (Number.isFinite(Number(ov.remaining))) {
+          const available = Math.max(Math.min(Number(ov.remaining), total), 0);
+          return { total, available, soldOut: available <= 0 };
+        }
+      }
+      const available = Math.max(total - booked, 0);
+      return { total, available, soldOut: available <= 0 };
+    }
+
+    function buildSoldOutOverlayHtml(soldOut) {
+      if (!soldOut) return '';
+      return `
+        <div class="soldout-overlay">
+          <div class="soldout-stamp">SOLD OUT</div>
+        </div>`;
     }
 
     function isAuctionEnded(auc) {
@@ -892,29 +960,26 @@
         return;
       }
 
-      listContainer.innerHTML = `<div class="grid-list">${filtered.map((item, idx) => {
+      listContainer.innerHTML = `<div class="grid-list">${filtered.map(item => {
+        const idx = items.indexOf(item);
         const imgs = parseImages(item.image_url || item.images);
-        const total = Number(item.total ?? item.total_slot ?? 1);
-        const buyersArr = Array.isArray(item.buyers) ? item.buyers : [];
-        const booked = buyersArr.reduce((sum, b) => sum + Number(b.qty || 1), 0);
-        const available = Math.max(total - booked, 0);
-        const soldOut = available <= 0;
+        const { total, available, soldOut } = getItemSlotInfo(item);
         const price = Number(item.price || 0).toFixed(2);
         const cat = inferCategory(item);
         const waText = encodeURIComponent(`Hi PNK VaultTCG, saya nak tempah: ${item.name} (RM${price})`);
         return `
           <div class="item-card ${soldOut ? 'sold-out' : ''}" onclick="openItemModal(${idx})">
-            ${buildSliderHtml(imgs, item.name)}
+            ${buildSliderHtml(imgs, item.name, true, buildSoldOutOverlayHtml(soldOut))}
             <div class="badge-row">
               <span class="cat-badge ${cat === 'Ready Stock' ? 'ready' : ''}">${escapeHtml(cat)}</span>
-              <span class="badge">${soldOut ? 'Habis' : `${available}/${total} Slot`}</span>
+              <span class="badge">${soldOut ? 'SOLD OUT' : `${available}/${total} Unit`}</span>
             </div>
             <div class="compact-meta">
               <div class="item-title">${escapeHtml(item.name)}</div>
               <div class="item-price">RM ${price}</div>
             </div>
             <a class="btn-order ${soldOut ? 'disabled' : ''}" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
-              ${soldOut ? 'Stok Habis' : 'Tempah WhatsApp'}
+              ${soldOut ? 'SOLD OUT' : 'Tempah WhatsApp'}
             </a>
           </div>
         `;
@@ -948,26 +1013,92 @@
       }).join('')}</div>`;
     }
 
-    function openItemModal(idx) {
+    function openItemModal(idx, statusMessage = '') {
       const item = items[idx];
       if (!item) return;
       activeModalTarget = { type: 'ITEM', idx };
       const imgs = parseImages(item.image_url || item.images);
       const cat = inferCategory(item);
+      const { total, available, soldOut } = getItemSlotInfo(item);
       detailModalBox.innerHTML = `
         <div class="modal-head">
           <h3 class="modal-title">${escapeHtml(item.name)}</h3>
           <button type="button" class="btn-close-modal" onclick="closeModal()">✕</button>
         </div>
-        ${buildSliderHtml(imgs, item.name, false)}
-        <p class="sub">Kategori: <strong>${escapeHtml(cat)}</strong> · Harga: <strong>RM ${Number(item.price || 0).toFixed(2)}</strong></p>
+        ${buildSliderHtml(imgs, item.name, false, buildSoldOutOverlayHtml(soldOut))}
+        <p class="sub">Kategori: <strong>${escapeHtml(cat)}</strong> · Harga: <strong>RM ${Number(item.price || 0).toFixed(2)}</strong> · Stok: <strong>${soldOut ? 'SOLD OUT' : `${available}/${total} Unit`}</strong></p>
         ${item.note ? `<p class="item-note">${escapeHtml(item.note)}</p>` : ''}
-        ${isAdmin ? `<div class="actions">
-          <button type="button" class="btn-slot" onclick="cycleItemCategory(${idx})">Tukar Kategori</button>
-          <button type="button" class="btn-del" onclick="deleteItem(${idx})">Padam</button>
-        </div>` : ''}
+        ${statusMessage ? `<div class="reg-profile-box" style="justify-content:center;text-align:center;font-weight:700;">${escapeHtml(statusMessage)}</div>` : ''}
+        ${isAdmin ? `
+          <div class="stock-panel">
+            <div style="font-size:0.82rem;font-weight:800;color:#111827;">Kemas Kini Stok / Status Ready Stock (Admin)</div>
+            <div class="stock-row">
+              <button type="button" class="btn-slot" onclick="adjustItemStock(${idx}, -1)">-1</button>
+              <button type="button" class="btn-slot" onclick="adjustItemStock(${idx}, 1)">+1</button>
+              <input id="stockInputExact" type="number" min="0" max="${total}" value="${available}" />
+              <button type="button" class="btn-slot" onclick="setExactItemStock(${idx})">Simpan Unit</button>
+              <button type="button" class="btn-warn" onclick="toggleItemSoldOut(${idx})">${soldOut ? 'Restock' : 'Set Sold Out'}</button>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn-slot" onclick="cycleItemCategory(${idx})">Tukar Kategori</button>
+            <button type="button" class="btn-del" onclick="deleteItem(${idx})">Padam</button>
+          </div>
+        ` : ''}
       `;
       detailModal.classList.add('open');
+    }
+
+    async function persistStockState(item, remaining, soldOut) {
+      const total = Math.max(Number(item.total ?? item.total_slot ?? 1), 1);
+      const safeRem = soldOut ? 0 : Math.max(Math.min(Number(remaining), total), 0);
+      if (item.id) {
+        stockOverrides[item.id] = { soldOut: safeRem <= 0 || soldOut, remaining: safeRem };
+        saveStockOverrides();
+      }
+      // Cuba selaraskan ke Supabase buyers/total jika boleh
+      if (supabaseClient && item.id) {
+        const bookedNeeded = Math.max(total - safeRem, 0);
+        const syncedBuyers = bookedNeeded > 0 ? [{ name: 'Stock Sync', qty: bookedNeeded }] : [];
+        const { error } = await supabaseClient
+          .from(CATALOG_TABLE)
+          .update({ buyers: syncedBuyers })
+          .eq('id', item.id);
+        if (!error) item.buyers = syncedBuyers;
+      }
+      saveCache();
+    }
+
+    async function adjustItemStock(idx, delta) {
+      const item = items[idx];
+      if (!item || !isAdmin) return;
+      const { available } = getItemSlotInfo(item);
+      const nextRem = Math.max(available + delta, 0);
+      await persistStockState(item, nextRem, nextRem <= 0);
+      renderCatalog();
+      openItemModal(idx, nextRem <= 0 ? 'Status ditukar ke SOLD OUT.' : `Stok dikemas kini: ${nextRem} unit tinggal.`);
+    }
+
+    async function setExactItemStock(idx) {
+      const item = items[idx];
+      if (!item || !isAdmin) return;
+      const val = Number(document.getElementById('stockInputExact')?.value);
+      if (!Number.isFinite(val)) return;
+      const nextRem = Math.max(Math.floor(val), 0);
+      await persistStockState(item, nextRem, nextRem <= 0);
+      renderCatalog();
+      openItemModal(idx, nextRem <= 0 ? 'Status ditukar ke SOLD OUT.' : `Stok disimpan: ${nextRem} unit tinggal.`);
+    }
+
+    async function toggleItemSoldOut(idx) {
+      const item = items[idx];
+      if (!item || !isAdmin) return;
+      const { total, soldOut } = getItemSlotInfo(item);
+      const nextSoldOut = !soldOut;
+      const nextRem = nextSoldOut ? 0 : total;
+      await persistStockState(item, nextRem, nextSoldOut);
+      renderCatalog();
+      openItemModal(idx, nextSoldOut ? 'Ditanda SOLD OUT.' : `Di-restock ke ${total} unit.`);
     }
 
     function openAuctionModal(idx, statusMessage = '') {
@@ -1217,6 +1348,7 @@
     });
 
     async function loadCatalogAndAuctions() {
+      loadStockOverrides();
       loadCache();
       renderCatalog();
       renderAuctions();
