@@ -1199,6 +1199,7 @@
       e.preventDefault();
       if (!supabaseClient || !isAdmin) return;
       const payload = {
+        id: `ord-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         item_name: document.getElementById('orderItemSelect').value,
         buyer_name: document.getElementById('orderBuyerName').value.trim(),
         buyer_phone: document.getElementById('orderBuyerPhone').value.trim(),
@@ -1291,7 +1292,7 @@
       document.getElementById('ordersTableContainer').innerHTML = rows.length
         ? `<table class="orders-table"><thead><tr><th>Pembeli</th><th>Item</th><th>Qty</th><th>Bayaran</th><th>Pos</th><th>Tindakan</th></tr></thead><tbody>${
             rows.map(o => `<tr>
-              <td><strong>${escapeHtml(o.buyer_name)}</strong><br/>${escapeHtml(o.buyer_phone)}${o.address ? `<br/><span class="hint">${escapeHtml(o.address)}</span>` : ''}</td>
+              <td><strong>${escapeHtml(o.buyer_name)}</strong><br/>${escapeHtml(o.buyer_phone || '')}${o.address ? `<br/><span class="hint">${escapeHtml(o.address)}</span>` : ''}</td>
               <td>${escapeHtml(o.item_name || '')}</td>
               <td>${Number(o.qty || 1)}</td>
               <td><span class="${o.payment_status === 'Full Paid' ? 'tag-paid' : 'tag-unpaid'}">${escapeHtml(o.payment_status)}</span></td>
