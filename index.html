@@ -1,6 +1,3 @@
-Ini versi penuh `index.html` yang sudah dikemas kini dengan semakan ketat `bidder_name` & `bidder_phone` sebelum `insert` ke `auction_bids` (untuk elak ralat `null value in column "bidder_name"`), bersama paparan `latest price bid` dan pembida tertinggi[cite: 5].
-
-```html
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -223,6 +220,44 @@ Ini versi penuh `index.html` yang sudah dikemas kini dengan semakan ketat `bidde
       text-align: center;
       padding: 8px;
     }
+    .winner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0.35) 0%, rgba(2, 6, 23, 0.88) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .winner-pill {
+      background: #f59e0b;
+      color: #111827;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .winner-name {
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.2;
+      word-break: break-word;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    }
+    .winner-price {
+      color: #fde68a;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
     .slide-arrow {
       position: absolute;
       top: 50%;
@@ -342,9 +377,17 @@ Ini versi penuh `index.html` yang sudah dikemas kini dengan semakan ketat `bidde
     .mini-tab { background: #f3f4f6; color: #374151; padding: 6px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
     .mini-tab.active { background: #111827; color: #ffffff; }
     .orders-table-wrap { overflow-x: auto; border: 1px solid #e5e7eb; border-radius: 10px; }
-    table.orders-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; background: #ffffff; }
-    table.orders-table th, table.orders-table td { padding: 9px 10px; border-bottom: 1px solid #e5e7eb; text-align: left; vertical-align: top; }
-    table.orders-table th { background: #f9fafb; font-weight: 700; color: #374151; white-space: nowrap; }
+    table.orders-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; background: #ffffff; color: #111827; }
+    table.orders-table th, table.orders-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+      vertical-align: top;
+      color: #111827;
+      opacity: 1;
+    }
+    table.orders-table tr:nth-child(even) td { background: #fcfcfd; }
+    table.orders-table th { background: #f9fafb; font-weight: 700; color: #111827; white-space: nowrap; }
     .tag-paid { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: #dcfce7; color: #166534; }
     .tag-unpaid { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: #fee2e2; color: #991b1b; }
     .tag-shipped { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: #dbeafe; color: #1e40af; }
@@ -678,6 +721,32 @@ Ini versi penuh `index.html` yang sudah dikemas kini dengan semakan ketat `bidde
       return 'Pre-Order';
     }
 
+    function isAuctionEnded(auc) {
+      if (!auc) return false;
+      if (auc.status === 'CLOSED') return true;
+      if (auc.ends_at && new Date(auc.ends_at).getTime() <= Date.now()) return true;
+      return false;
+    }
+
+    function buildWinnerOverlayHtml(auc) {
+      if (!isAuctionEnded(auc)) return '';
+      const hasWinner = Boolean(String(auc.highest_bidder || '').trim());
+      const finalPrice = Number(auc.current_bid ?? auc.start_price ?? 0).toFixed(2);
+      if (!hasWinner) {
+        return `
+          <div class="winner-overlay">
+            <span class="winner-pill" style="background:#e5e7eb;color:#111827;">Tamat</span>
+            <div class="winner-name">Tiada Pembida</div>
+          </div>`;
+      }
+      return `
+        <div class="winner-overlay">
+          <span class="winner-pill">🏆 Pemenang</span>
+          <div class="winner-name">${escapeHtml(auc.highest_bidder)}</div>
+          <div class="winner-price">RM ${finalPrice}</div>
+        </div>`;
+    }
+
     function saveCache() {
       try {
         localStorage.setItem(CACHE_ITEMS_KEY, JSON.stringify(items));
@@ -756,9 +825,9 @@ Ini versi penuh `index.html` yang sudah dikemas kini dengan semakan ketat `bidde
       renderCatalog();
     }
 
-    function buildSliderHtml(images, title, stopProp = true) {
+    function buildSliderHtml(images, title, stopProp = true, overlayHtml = '') {
       const guard = stopProp ? 'event.stopPropagation();' : '';
-      if (!images.length) return `<div class="slider-wrap"><div class="img-placeholder">Tiada Gambar</div></div>`;
+      if (!images.length) return `<div class="slider-wrap"><div class="img-placeholder">Tiada Gambar</div>${overlayHtml}</div>`;
       const slides = images.map(url => `<div class="slider-slide"><img class="product-img" src="${escapeHtml(url)}" alt="${escapeHtml(title)}" loading="lazy" /></div>`).join('');
       const arrows = images.length > 1
         ? `<button type="button" class="slide-arrow prev" onclick="${guard}slideBy(this, -1)">‹</button>
@@ -767,7 +836,7 @@ Ini versi penuh `index.html` yang sudah dikemas kini dengan semakan ketat `bidde
       const dots = images.length > 1
         ? `<div class="slide-dots">${images.map((_, i) => `<span class="slide-dot ${i === 0 ? 'active' : ''}" onclick="${guard}slideTo(this, ${i})"></span>`).join('')}</div>`
         : '';
-      return `<div class="slider-wrap"><div class="slider-track">${slides}</div>${arrows}${dots}</div>`;
+      return `<div class="slider-wrap"><div class="slider-track">${slides}</div>${arrows}${dots}${overlayHtml}</div>`;
     }
 
     function slideBy(btn, delta) {
@@ -859,20 +928,20 @@ Ini versi penuh `index.html` yang sudah dikemas kini dengan semakan ketat `bidde
       }
       auctionContainer.innerHTML = `<div class="grid-list">${auctionItems.map((auc, idx) => {
         const imgs = parseImages(auc.images || auc.image_url);
-        const isClosed = auc.status === 'CLOSED';
+        const isClosed = isAuctionEnded(auc);
         const currentBid = Number(auc.current_bid ?? auc.start_price ?? 0).toFixed(2);
         const leaderName = auc.highest_bidder ? escapeHtml(auc.highest_bidder) : 'Belum ada pembida';
         return `
           <div class="item-card ${isClosed ? 'auction-closed' : 'auction-open'}" onclick="openAuctionModal(${idx})">
-            ${buildSliderHtml(imgs, auc.title)}
+            ${buildSliderHtml(imgs, auc.title, true, buildWinnerOverlayHtml(auc))}
             <div class="badge-row">
               <span class="cat-badge">${escapeHtml(auc.category || 'Lelong')}</span>
               <span class="badge ${isClosed ? 'auction-end' : 'auction-live'}">${isClosed ? 'Tamat' : 'Live Bid'}</span>
             </div>
             <div class="compact-meta">
               <div class="item-title">${escapeHtml(auc.title)}</div>
-              <div class="item-price">Bid Semasa: RM ${currentBid}</div>
-              <div class="item-note" style="margin:2px 0 0;">Tertinggi: <strong>${leaderName}</strong></div>
+              <div class="item-price">${isClosed ? 'Harga Akhir' : 'Bid Semasa'}: RM ${currentBid}</div>
+              <div class="item-note" style="margin:2px 0 0;">${isClosed ? 'Pemenang' : 'Tertinggi'}: <strong>${leaderName}</strong></div>
             </div>
           </div>
         `;
@@ -905,6 +974,7 @@ Ini versi penuh `index.html` yang sudah dikemas kini dengan semakan ketat `bidde
       const auc = auctionItems[idx];
       if (!auc) return;
       activeModalTarget = { type: 'AUCTION', idx };
+      const isClosed = isAuctionEnded(auc);
       const bidder = getRegisteredBidder();
       const imgs = parseImages(auc.images || auc.image_url);
       const currentVal = Number(auc.current_bid ?? auc.start_price ?? 0);
@@ -916,20 +986,22 @@ Ini versi penuh `index.html` yang sudah dikemas kini dengan semakan ketat `bidde
           <h3 class="modal-title">${escapeHtml(auc.title)}</h3>
           <button type="button" class="btn-close-modal" onclick="closeModal()">✕</button>
         </div>
-        ${buildSliderHtml(imgs, auc.title, false)}
+        ${buildSliderHtml(imgs, auc.title, false, buildWinnerOverlayHtml(auc))}
         <div class="stats-2">
           <div>
             <div class="stat-num">RM ${currentVal.toFixed(2)}</div>
-            <div class="stat-label">Latest Price Bid</div>
+            <div class="stat-label">${isClosed ? 'Harga Akhir' : 'Latest Price Bid'}</div>
           </div>
           <div>
             <div class="stat-num" style="font-size:0.86rem; word-break:break-word;">${leaderText}</div>
-            <div class="stat-label">Bid Tertinggi Semasa</div>
+            <div class="stat-label">${isClosed ? 'Pemenang' : 'Bid Tertinggi Semasa'}</div>
           </div>
         </div>
-        <div class="item-note" style="text-align:center;">Bid seterusnya minimum: <strong>RM ${minNext}</strong></div>
+        <div class="item-note" style="text-align:center;">
+          ${isClosed ? 'Lelongan ini telah tamat.' : `Bid seterusnya minimum: <strong>RM ${minNext}</strong>`}
+        </div>
         ${statusMessage ? `<div class="reg-profile-box" style="justify-content:center; text-align:center; font-weight:700;">${escapeHtml(statusMessage)}</div>` : ''}
-        ${!bidder || editingBidderProfile ? `
+        ${isClosed ? '' : (!bidder || editingBidderProfile ? `
           <div class="reg-banner">Daftar nama &amp; WhatsApp pembida dahulu sebelum membida (anti-scam).</div>
           <form class="reg-form" onsubmit="handleBidderRegister(event)">
             <input id="regName" type="text" placeholder="Nama penuh" value="${escapeHtml(bidder?.name || '')}" required />
@@ -943,9 +1015,9 @@ Ini versi penuh `index.html` yang sudah dikemas kini dengan semakan ketat `bidde
           </div>
           <form class="bid-form" onsubmit="handlePlaceBid(event, ${idx})">
             <input id="bidAmount" type="number" step="0.01" min="${minNext}" value="${minNext}" required />
-            <button type="submit" class="btn-bid" ${auc.status === 'CLOSED' ? 'disabled' : ''}>Hantar Bid</button>
+            <button type="submit" class="btn-bid">Hantar Bid</button>
           </form>
-        `}
+        `)}
       `;
       detailModal.classList.add('open');
     }
@@ -987,15 +1059,16 @@ Ini versi penuh `index.html` yang sudah dikemas kini dengan semakan ketat `bidde
 
       const { data: latest, error: readErr } = await supabaseClient
         .from('auctions')
-        .select('current_bid, start_price, highest_bidder, highest_phone, status')
+        .select('current_bid, start_price, highest_bidder, highest_phone, status, ends_at')
         .eq('id', auc.id)
         .single();
       if (readErr) return alert(readErr.message);
-      if (latest.status === 'CLOSED') {
+      if (isAuctionEnded(latest)) {
+        Object.assign(auc, latest);
         auc.status = 'CLOSED';
         saveCache();
         renderAuctions();
-        return openAuctionModal(idx, 'Lelongan sudah tamat.');
+        return openAuctionModal(idx, 'Masa lelongan sudah tamat.');
       }
 
       const basePrice = Number(latest.current_bid ?? latest.start_price ?? 0);
@@ -1102,13 +1175,14 @@ Ini versi penuh `index.html` yang sudah dikemas kini dengan semakan ketat `bidde
       const uploaded = files.length ? await uploadImagesToStorage(files, 'auctions') : [];
       const images = uploaded.length ? uploaded : parseImages(document.getElementById('aucImage').value);
       const startPrice = Number(document.getElementById('aucStartPrice').value || 0);
+      const endsAtVal = document.getElementById('aucEndsAt').value;
       const payload = {
         title: document.getElementById('aucTitle').value.trim(),
         category: document.getElementById('aucCategory').value,
         start_price: startPrice,
         current_bid: startPrice,
         bid_increment: Number(document.getElementById('aucIncrement').value || 5),
-        ends_at: document.getElementById('aucEndsAt').value || null,
+        ends_at: endsAtVal ? new Date(endsAtVal).toISOString() : null,
         condition: document.getElementById('aucCondition').value.trim(),
         images,
         status: 'OPEN'
@@ -1188,6 +1262,25 @@ Ini versi penuh `index.html` yang sudah dikemas kini dengan semakan ketat `bidde
       renderOrdersTable();
     }
 
+    async function updateOrderStatus(id, field, value) {
+      if (!supabaseClient || !isAdmin) return;
+      const { error } = await supabaseClient.from('buyer_orders').update({ [field]: value }).eq('id', id);
+      if (error) return alert(error.message);
+      const row = buyerOrders.find(o => o.id === id);
+      if (row) row[field] = value;
+      renderOrdersTable();
+    }
+
+    async function deleteBuyerOrder(id) {
+      if (!supabaseClient || !isAdmin) return;
+      if (!confirm('Padam rekod pembeli ini?')) return;
+      const { error } = await supabaseClient.from('buyer_orders').delete().eq('id', id);
+      if (error) return alert(error.message);
+      buyerOrders = buyerOrders.filter(o => o.id !== id);
+      document.getElementById('ordersSummary').textContent = `${buyerOrders.length} Rekod`;
+      renderOrdersTable();
+    }
+
     function renderOrdersTable() {
       const rows = buyerOrders.filter(o => {
         if (activeOrderFilter === 'UNPAID') return o.payment_status === 'Belum Bayar';
@@ -1196,17 +1289,30 @@ Ini versi penuh `index.html` yang sudah dikemas kini dengan semakan ketat `bidde
         return true;
       });
       document.getElementById('ordersTableContainer').innerHTML = rows.length
-        ? `<table class="orders-table"><thead><tr><th>Pembeli</th><th>Item</th><th>Qty</th><th>Bayaran</th><th>Pos</th></tr></thead><tbody>${
+        ? `<table class="orders-table"><thead><tr><th>Pembeli</th><th>Item</th><th>Qty</th><th>Bayaran</th><th>Pos</th><th>Tindakan</th></tr></thead><tbody>${
             rows.map(o => `<tr>
-              <td><strong>${escapeHtml(o.buyer_name)}</strong><br/>${escapeHtml(o.buyer_phone)}</td>
+              <td><strong>${escapeHtml(o.buyer_name)}</strong><br/>${escapeHtml(o.buyer_phone)}${o.address ? `<br/><span class="hint">${escapeHtml(o.address)}</span>` : ''}</td>
               <td>${escapeHtml(o.item_name || '')}</td>
               <td>${Number(o.qty || 1)}</td>
               <td><span class="${o.payment_status === 'Full Paid' ? 'tag-paid' : 'tag-unpaid'}">${escapeHtml(o.payment_status)}</span></td>
               <td><span class="${o.shipping_status === 'Sudah Pos' ? 'tag-shipped' : 'tag-unshipped'}">${escapeHtml(o.shipping_status)}</span></td>
+              <td>
+                <div class="actions" style="margin-top:0;">
+                  <button type="button" class="btn-slot" onclick="updateOrderStatus('${o.id}', 'payment_status', 'Full Paid')">Full Paid</button>
+                  <button type="button" class="btn-slot" onclick="updateOrderStatus('${o.id}', 'shipping_status', 'Sudah Pos')">Sudah Pos</button>
+                  <button type="button" class="btn-del" onclick="deleteBuyerOrder('${o.id}')">Padam</button>
+                </div>
+              </td>
             </tr>`).join('')
           }</tbody></table>`
         : '<p class="sub" style="padding:12px;margin:0;">Tiada rekod pembeli untuk tapisan ini.</p>';
     }
+
+    setInterval(() => {
+      if (activeMainSection === 'AUCTION' && auctionItems.length) {
+        renderAuctions();
+      }
+    }, 15000);
 
     syncAdminUI();
     loadCatalogAndAuctions();
@@ -1214,4 +1320,3 @@ Ini versi penuh `index.html` yang sudah dikemas kini dengan semakan ketat `bidde
   </script>
 </body>
 </html>
-```
