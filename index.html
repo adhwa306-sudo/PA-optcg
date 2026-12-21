@@ -581,6 +581,21 @@
       margin-bottom: 10px;
       display: block;
     }
+    .proof-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .proof-thumb {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      cursor: pointer;
+      background: #f3f4f6;
+    }
     .comments-box {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -638,7 +653,7 @@
       background: #ffffff;
       color: #111827;
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       border-radius: 16px;
       padding: 18px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
@@ -1009,8 +1024,9 @@
                 <input id="scamAddress" type="text" placeholder="Alamat / kawasan / negeri (jika ada)" />
               </div>
               <div>
-                <label for="scamProofFile">Gambar Bukti Scam (Resit / Chat / Profil)</label>
-                <input id="scamProofFile" type="file" accept="image/*" />
+                <label for="scamProofFile">Gambar Bukti Scam (Maks. 10 Gambar)</label>
+                <input id="scamProofFile" type="file" accept="image/*" multiple />
+                <span class="hint">Pilih resit, tangkapan skrin chat atau profil (maks. 10 fail).</span>
               </div>
               <div style="grid-column: span 2;">
                 <label for="scamNotes">Ringkasan Kejadian</label>
@@ -1043,6 +1059,7 @@
     const ADMIN_PIN = 'Adhwa95#1995';
     const WHATSAPP_NUMBER = '60129456492';
     const MAX_IMAGES = 4;
+    const MAX_SCAM_IMAGES = 10;
     const BIDDER_STORAGE_KEY = 'pnk_vaulttcg_registered_bidder';
     const PROFILE_STORAGE_KEY = 'pnk_vaulttcg_community_profile';
     const ADMIN_SESSION_KEY = 'pa_optcg_admin_unlocked';
@@ -1100,10 +1117,10 @@
         .replace(/"/g, '&quot;');
     }
 
-    function parseImages(raw) {
+    function parseImages(raw, maxCount = MAX_IMAGES) {
       if (!raw || raw === 'EMPTY') return [];
-      if (Array.isArray(raw)) return raw.filter(u => u && u !== 'EMPTY').slice(0, MAX_IMAGES);
-      return String(raw).split(',').map(s => s.trim()).filter(u => u && u !== 'EMPTY').slice(0, MAX_IMAGES);
+      if (Array.isArray(raw)) return raw.filter(u => u && u !== 'EMPTY').slice(0, maxCount);
+      return String(raw).split(',').map(s => s.trim()).filter(u => u && u !== 'EMPTY').slice(0, maxCount);
     }
 
     function inferCategory(item) {
@@ -1566,6 +1583,17 @@
       detailModal.classList.add('open');
     }
 
+    function openProofModal(url, title = 'Bukti Scam') {
+      detailModalBox.innerHTML = `
+        <div class="modal-head">
+          <h3 class="modal-title">${escapeHtml(title)}</h3>
+          <button type="button" class="btn-close-modal" onclick="closeModal()">✕</button>
+        </div>
+        <img src="${escapeHtml(url)}" alt="${escapeHtml(title)}" style="width:100%;max-height:75vh;object-fit:contain;border-radius:10px;background:#f3f4f6;" />
+      `;
+      detailModal.classList.add('open');
+    }
+
     async function updateAuctionSchedule(idx) {
       const auc = auctionItems[idx];
       if (!auc || !isAdmin) return;
@@ -1688,10 +1716,10 @@
       items.splice(idx, 1); saveCache(); syncOrderItemSelect(); closeModal(); renderCatalog();
     }
 
-    async function uploadImagesToStorage(files, folder) {
+    async function uploadImagesToStorage(files, folder, maxCount = MAX_IMAGES) {
       if (!supabaseClient || !files?.length) return [];
       const urls = [];
-      for (const file of Array.from(files).slice(0, MAX_IMAGES)) {
+      for (const file of Array.from(files).slice(0, maxCount)) {
         const safeName = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
         const { error } = await supabaseClient.storage.from(STORAGE_BUCKET).upload(safeName, file, { upsert: false });
         if (error) throw error;
@@ -1741,7 +1769,7 @@
       try {
         let avatarUrl = current.avatar_url || '';
         if (files.length && supabaseClient) {
-          const uploaded = await uploadImagesToStorage(files, 'avatars');
+          const uploaded = await uploadImagesToStorage(files, 'avatars', 1);
           if (uploaded[0]) avatarUrl = uploaded[0];
         }
         const updatedProfile = { id: current.id, handle, role, bio, avatar_url: avatarUrl };
@@ -1898,7 +1926,7 @@
       const files = document.getElementById('editPostImageFile').files;
       let imageUrl = post.image_url || '';
       if (files.length) {
-        const uploaded = await uploadImagesToStorage(files, 'community');
+        const uploaded = await uploadImagesToStorage(files, 'community', 1);
         if (uploaded[0]) imageUrl = uploaded[0];
       }
       const { error } = await supabaseClient.from('community_posts').update({ content, image_url: imageUrl }).eq('id', postId);
@@ -1923,7 +1951,7 @@
       try {
         let imageUrl = '';
         if (files.length) {
-          const uploaded = await uploadImagesToStorage(files, 'community');
+          const uploaded = await uploadImagesToStorage(files, 'community', 1);
           imageUrl = uploaded[0] || '';
         }
         const payload = {
@@ -2047,27 +2075,36 @@
         return;
       }
 
-      wrap.innerHTML = filtered.map(row => `
-        <div class="community-post" style="border-left-color:#dc2626;">
-          <div class="post-header">
-            <div>
-              <div class="post-author">${escapeHtml(row.scammer_name || 'Tanpa Nama')} <span class="tag-unpaid">SCAMMER ALERT</span></div>
-              <div class="post-time">Dilaporkan oleh ${escapeHtml(row.reporter_name || 'Ahli')} · ${escapeHtml(formatLocalDateTime(row.created_at))}</div>
+      wrap.innerHTML = filtered.map(row => {
+        const proofs = parseImages(row.proof_url, MAX_SCAM_IMAGES);
+        const proofsHtml = proofs.length
+          ? `<div class="proof-gallery">${proofs.map((url, i) => `
+              <img class="proof-thumb" src="${escapeHtml(url)}" alt="Bukti ${i + 1}" loading="lazy"
+                   onclick="openProofModal('${escapeHtml(url)}', 'Bukti #${i + 1} - ${escapeHtml(row.scammer_name || 'Scammer')}')" />
+            `).join('')}</div>`
+          : '';
+        return `
+          <div class="community-post" style="border-left-color:#dc2626;">
+            <div class="post-header">
+              <div>
+                <div class="post-author">${escapeHtml(row.scammer_name || 'Tanpa Nama')} <span class="tag-unpaid">SCAMMER ALERT</span></div>
+                <div class="post-time">Dilaporkan oleh ${escapeHtml(row.reporter_name || 'Ahli')} · ${escapeHtml(formatLocalDateTime(row.created_at))}</div>
+              </div>
+              ${isAdmin ? `<button type="button" class="btn-del" onclick="deleteScammerAlert('${escapeHtml(row.id)}')">Padam</button>` : ''}
             </div>
-            ${isAdmin ? `<button type="button" class="btn-del" onclick="deleteScammerAlert('${escapeHtml(row.id)}')">Padam</button>` : ''}
+            <div class="item-note" style="color:#111827;font-size:0.86rem;">
+              <strong>TikTok:</strong> ${escapeHtml(row.tiktok_handle || '-')} ·
+              <strong>FB:</strong> ${escapeHtml(row.fb_profile || '-')} ·
+              <strong>Telefon:</strong> ${escapeHtml(row.phone_number || '-')} ·
+              <strong>No. Akaun:</strong> ${escapeHtml(row.bank_account || '-')} ·
+              <strong>Kerugian:</strong> <span style="color:#991b1b;font-weight:800;">RM ${Number(row.loss_amount || 0).toFixed(2)}</span>
+            </div>
+            ${row.address ? `<div class="hint" style="margin-bottom:6px;"><strong>Alamat:</strong> ${escapeHtml(row.address)}</div>` : ''}
+            ${row.notes ? `<div class="post-content">${escapeHtml(row.notes)}</div>` : ''}
+            ${proofsHtml}
           </div>
-          <div class="item-note" style="color:#111827;font-size:0.86rem;">
-            <strong>TikTok:</strong> ${escapeHtml(row.tiktok_handle || '-')} ·
-            <strong>FB:</strong> ${escapeHtml(row.fb_profile || '-')} ·
-            <strong>Telefon:</strong> ${escapeHtml(row.phone_number || '-')} ·
-            <strong>No. Akaun:</strong> ${escapeHtml(row.bank_account || '-')} ·
-            <strong>Kerugian:</strong> <span style="color:#991b1b;font-weight:800;">RM ${Number(row.loss_amount || 0).toFixed(2)}</span>
-          </div>
-          ${row.address ? `<div class="hint" style="margin-bottom:6px;"><strong>Alamat:</strong> ${escapeHtml(row.address)}</div>` : ''}
-          ${row.notes ? `<div class="post-content">${escapeHtml(row.notes)}</div>` : ''}
-          ${row.proof_url ? `<img class="post-img" src="${escapeHtml(row.proof_url)}" alt="Bukti scam" loading="lazy" />` : ''}
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     document.getElementById('scammerAlertForm').addEventListener('submit', async e => {
@@ -2081,8 +2118,11 @@
       try {
         let proofUrl = '';
         if (files.length) {
-          const uploaded = await uploadImagesToStorage(files, 'scam-proofs');
-          proofUrl = uploaded[0] || '';
+          if (files.length > MAX_SCAM_IMAGES) {
+            alert(`Maksimum ${MAX_SCAM_IMAGES} gambar bukti sahaja. ${MAX_SCAM_IMAGES} gambar pertama akan dimuat naik.`);
+          }
+          const uploaded = await uploadImagesToStorage(files, 'scam-proofs', MAX_SCAM_IMAGES);
+          proofUrl = uploaded.join(', ');
         }
         const payload = {
           id: `scam-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
